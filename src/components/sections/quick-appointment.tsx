@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';
@@ -8,7 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, Mail, CalendarDays } from 'lucide-react';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -41,7 +40,10 @@ export default function QuickAppointment() {
             });
             formRef.current?.reset();
             setDate(undefined);
-        } else if (!state.success && state.message) {
+        } else if (state.errors) {
+            // No toast for validation errors, they are displayed inline
+        }
+        else if (!state.success && state.message) {
             toast({
                 variant: "destructive",
                 title: "Erro no Agendamento",
@@ -51,31 +53,32 @@ export default function QuickAppointment() {
     }, [state, toast]);
 
     return (
-        <section id="agendamento-rapido" className="bg-background relative -mt-16 z-20">
+        <section id="agendamento-rapido" className="bg-gradient-to-b from-transparent to-secondary relative -mt-20 z-20 pt-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card p-8 rounded-lg shadow-2xl border">
-                    <h3 className="text-2xl font-bold text-center mb-6 font-headline">Agendamento Rápido</h3>
-                     <form ref={formRef} action={dispatch} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div className="bg-card p-8 rounded-xl shadow-2xl border max-w-5xl mx-auto">
+                    <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
+                    <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                     <form ref={formRef} action={dispatch} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
                         <input type="hidden" name="time" value="qualquer" />
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         <div className="space-y-2">
-                            <Label htmlFor="quick-name">Nome</Label>
+                            <Label htmlFor="quick-name" className="flex items-center gap-2"><User size={16}/> Nome</Label>
                             <Input id="quick-name" name="name" placeholder="Seu nome completo" />
                             {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                         </div>
                          <div className="space-y-2">
-                            <Label htmlFor="quick-email">Email</Label>
+                            <Label htmlFor="quick-email" className="flex items-center gap-2"><Mail size={16}/> Email</Label>
                             <Input id="quick-email" name="email" type="email" placeholder="Seu melhor email" />
                             {state.errors?.email && <p className="text-xs text-destructive pt-1">{state.errors.email[0]}</p>}
                         </div>
                         <div className="space-y-2">
-                             <Label>Data de Preferência</Label>
+                             <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
                              <Popover>
                                 <PopoverTrigger asChild>
                                     <Button
                                     variant={"outline"}
                                     className={cn(
-                                        "w-full justify-start text-left font-normal",
+                                        "w-full justify-start text-left font-normal h-11 text-base md:text-sm",
                                         !date && "text-muted-foreground"
                                     )}
                                     >

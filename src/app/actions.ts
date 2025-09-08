@@ -108,6 +108,7 @@ export async function scheduleAppointment(prevState: AppointmentState, formData:
     return {
       success: false,
       errors: validatedFields.error.flatten().fieldErrors,
+      message: 'Por favor, corrija os erros no formulário.',
     };
   }
 

@@ -14,7 +14,7 @@ export default function Hero() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-background/80 to-transparent" />
         <div className="absolute inset-0 bg-background/30" />
       </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
