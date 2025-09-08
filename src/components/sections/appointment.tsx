@@ -65,23 +65,19 @@ export default function Appointment() {
             <CardContent>
               <form ref={formRef} action={dispatch} className="space-y-6">
                 <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
-                <div className="space-y-2">
-                  <Label htmlFor="name">Nome Completo</Label>
-                  <Input id="name" name="name" placeholder="Seu nome" required />
-                  {state.errors?.name && <p className="text-sm font-medium text-destructive">{state.errors.name[0]}</p>}
-                </div>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" name="email" type="email" placeholder="seu@email.com" required />
-                    {state.errors?.email && <p className="text-sm font-medium text-destructive">{state.errors.email[0]}</p>}
+                    <Label htmlFor="name">Nome Completo</Label>
+                    <Input id="name" name="name" placeholder="Seu nome" required />
+                    {state.errors?.name && <p className="text-sm font-medium text-destructive">{state.errors.name[0]}</p>}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Telefone</Label>
+                    <Label htmlFor="phone">WhatsApp</Label>
                     <Input id="phone" name="phone" placeholder="(XX) XXXXX-XXXX" required />
                     {state.errors?.phone && <p className="text-sm font-medium text-destructive">{state.errors.phone[0]}</p>}
                   </div>
                 </div>
+
                 <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                          <Label>Data Preferida</Label>

@@ -74,8 +74,7 @@ export async function getFaqAnswer(prevState: FaqState, formData: FormData) : Pr
 
 const appointmentSchema = z.object({
   name: z.string().min(2, 'Nome é obrigatório.'),
-  email: z.string().email('Email inválido.'),
-  phone: z.string().min(10, 'Telefone inválido.').optional().or(z.literal('')),
+  phone: z.string().min(10, 'Número de WhatsApp inválido.'),
   date: z.string().min(1, 'Data é obrigatória'),
   time: z.string().min(1, 'Horário é obrigatório.'),
   message: z.string().optional(),
@@ -86,7 +85,6 @@ type AppointmentState = {
     message?: string | null;
     errors?: {
         name?: string[];
-        email?: string[];
         phone?: string[];
         date?: string[];
         time?: string[];
@@ -97,7 +95,6 @@ type AppointmentState = {
 export async function scheduleAppointment(prevState: AppointmentState, formData: FormData): Promise<AppointmentState> {
   const validatedFields = appointmentSchema.safeParse({
     name: formData.get('name'),
-    email: formData.get('email'),
     phone: formData.get('phone'),
     date: formData.get('date'),
     time: formData.get('time'),

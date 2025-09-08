@@ -7,7 +7,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader, User, Mail, CalendarDays } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, CalendarDays } from 'lucide-react';
+import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -53,7 +54,7 @@ export default function QuickAppointment() {
     }, [state, toast]);
 
     return (
-        <section id="agendamento-rapido" className="relative -mt-20 z-20 pb-20">
+        <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-card p-8 rounded-xl shadow-2xl border max-w-5xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
@@ -67,9 +68,9 @@ export default function QuickAppointment() {
                             {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                         </div>
                          <div className="space-y-2">
-                            <Label htmlFor="quick-email" className="flex items-center gap-2"><Mail size={16}/> Email</Label>
-                            <Input id="quick-email" name="email" type="email" placeholder="Seu melhor email" />
-                            {state.errors?.email && <p className="text-xs text-destructive pt-1">{state.errors.email[0]}</p>}
+                            <Label htmlFor="quick-phone" className="flex items-center gap-2"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
+                            <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
+                            {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                         </div>
                         <div className="space-y-2">
                              <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
