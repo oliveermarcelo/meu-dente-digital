@@ -7,18 +7,20 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader, User, CalendarDays } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin } from 'lucide-react';
 import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { unitsData } from '@/lib/units';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full md:w-auto" size="lg">
+    <Button type="submit" disabled={pending} className="w-full md:col-span-2" size="lg">
       {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
       Agendar Agora
     </Button>
@@ -32,6 +34,10 @@ export default function QuickAppointment() {
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
     const [date, setDate] = useState<Date>();
+    const [selectedCity, setSelectedCity] = useState<string>('');
+    const [selectedUnit, setSelectedUnit] = useState<string>('');
+
+    const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
 
     useEffect(() => {
         if (state.success && state.message) {
@@ -41,6 +47,8 @@ export default function QuickAppointment() {
             });
             formRef.current?.reset();
             setDate(undefined);
+            setSelectedCity('');
+            setSelectedUnit('');
         } else if (state.errors) {
             // No toast for validation errors, they are displayed inline
         }
@@ -52,6 +60,11 @@ export default function QuickAppointment() {
             });
         }
     }, [state, toast]);
+    
+    const handleCityChange = (city: string) => {
+        setSelectedCity(city);
+        setSelectedUnit('');
+    }
 
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-20">
@@ -59,7 +72,7 @@ export default function QuickAppointment() {
                 <div className="bg-card p-8 rounded-xl shadow-2xl border max-w-5xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
-                     <form ref={formRef} action={dispatch} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+                     <form ref={formRef} action={dispatch} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
                         <input type="hidden" name="time" value="qualquer" />
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         <div className="space-y-2">
@@ -73,6 +86,34 @@ export default function QuickAppointment() {
                             {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                         </div>
                         <div className="space-y-2">
+                            <Label htmlFor="quick-city" className="flex items-center gap-2"><MapPin size={16}/> Cidade</Label>
+                             <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
+                                <SelectTrigger id="quick-city">
+                                    <SelectValue placeholder="Selecione a cidade" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {Object.keys(unitsData).map(city => (
+                                        <SelectItem key={city} value={city}>{city}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="quick-unit" className="flex items-center gap-2"><MapPin size={16}/> Unidade</Label>
+                             <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
+                                <SelectTrigger id="quick-unit">
+                                    <SelectValue placeholder="Selecione a unidade" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                     {availableUnits.map(unit => (
+                                        <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                             {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
                              <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
                              <Popover>
                                 <PopoverTrigger asChild>
