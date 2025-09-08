@@ -75,7 +75,7 @@ export async function getFaqAnswer(prevState: FaqState, formData: FormData) : Pr
 const appointmentSchema = z.object({
   name: z.string().min(2, 'Nome é obrigatório.'),
   email: z.string().email('Email inválido.'),
-  phone: z.string().min(10, 'Telefone inválido.'),
+  phone: z.string().min(10, 'Telefone inválido.').optional().or(z.literal('')),
   date: z.string().min(1, 'Data é obrigatória'),
   time: z.string().min(1, 'Horário é obrigatório.'),
   message: z.string().optional(),

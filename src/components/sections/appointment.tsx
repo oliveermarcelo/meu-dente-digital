@@ -113,7 +113,7 @@ export default function Appointment() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="time">Horário Preferido</Label>
-                         <Select name="time">
+                         <Select name="time" required>
                             <SelectTrigger id="time">
                                 <SelectValue placeholder="Selecione um horário" />
                             </SelectTrigger>
