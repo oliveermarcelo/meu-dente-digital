@@ -1,35 +1,26 @@
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Sparkles, Layers, HeartPulse, ShieldCheck } from "lucide-react";
 
 const services = [
   {
-    icon: <Sparkles className="h-8 w-8 text-white" />,
+    icon: <Sparkles className="h-8 w-8 text-primary" />,
     title: "Clareamento Dental",
-    description: "Técnicas seguras para um sorriso mais branco e radiante.",
-    image: "https://picsum.photos/600/800",
-    hint: "teeth whitening"
+    description: "Técnicas seguras e eficazes para um sorriso visivelmente mais branco e radiante.",
   },
   {
-    icon: <Layers className="h-8 w-8 text-white" />,
+    icon: <Layers className="h-8 w-8 text-primary" />,
     title: "Lentes de Contato",
-    description: "Corrija imperfeições e transforme seu sorriso com facetas de porcelana.",
-    image: "https://picsum.photos/601/801",
-    hint: "dental veneers"
+    description: "Corrija imperfeições e transforme seu sorriso com facetas de porcelana ultrafinas.",
   },
   {
-    icon: <HeartPulse className="h-8 w-8 text-white" />,
+    icon: <HeartPulse className="h-8 w-8 text-primary" />,
     title: "Implantes Dentários",
-    description: "Substitua dentes perdidos com tecnologia de ponta, restaurando a função.",
-    image: "https://picsum.photos/602/802",
-    hint: "dental implant"
+    description: "Substitua dentes perdidos com tecnologia de ponta, restaurando a função e a estética.",
   },
   {
-    icon: <ShieldCheck className="h-8 w-8 text-white" />,
+    icon: <ShieldCheck className="h-8 w-8 text-primary" />,
     title: "Ortodontia Moderna",
-    description: "Alinhe seu sorriso com aparelhos estéticos e transparentes.",
-    image: "https://picsum.photos/603/803",
-    hint: "orthodontics"
+    description: "Alinhe seu sorriso de forma discreta e confortável com nossos aparelhos estéticos.",
   },
 ];
 
@@ -47,22 +38,16 @@ export default function Services() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service) => (
-            <Card key={service.title} className="relative group overflow-hidden rounded-xl text-white shadow-2xl transform hover:-translate-y-2 transition-transform duration-300 ease-in-out">
-              <Image
-                src={service.image}
-                alt={service.title}
-                data-ai-hint={service.hint}
-                fill
-                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-              <div className="relative flex flex-col h-full p-6 justify-end">
-                <div className="mb-4">
-                  {service.icon}
+            <Card key={service.title} className="bg-card text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+              <CardHeader className="items-center">
+                <div className="bg-primary/10 p-4 rounded-full">
+                    {service.icon}
                 </div>
-                <h3 className="text-2xl font-bold font-headline mb-2">{service.title}</h3>
-                <p className="text-white/80 text-sm">{service.description}</p>
-              </div>
+              </CardHeader>
+              <CardContent>
+                <CardTitle className="text-xl font-headline mb-3">{service.title}</CardTitle>
+                <p className="text-muted-foreground text-sm">{service.description}</p>
+              </CardContent>
             </Card>
           ))}
         </div>
