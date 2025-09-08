@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative h-screen min-h-[700px] flex items-center bg-background">
+    <section id="inicio" className="relative h-screen flex items-center bg-background">
       <div className="absolute inset-0">
         <Image
           src="https://picsum.photos/1920/1080"
