@@ -1,4 +1,4 @@
-import Appointment from '@/components/sections/appointment';
+
 import Faq from '@/components/sections/faq';
 import Footer from '@/components/layout/footer';
 import Header from '@/components/layout/header';
@@ -21,7 +21,6 @@ export default function Home() {
         <Testimonials />
         <VirtualConsultation />
         <Faq />
-        <Appointment />
       </main>
       <Footer />
     </div>
