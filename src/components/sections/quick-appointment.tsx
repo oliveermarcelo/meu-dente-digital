@@ -53,7 +53,7 @@ export default function QuickAppointment() {
     }, [state, toast]);
 
     return (
-        <section id="agendamento-rapido" className="bg-gradient-to-b from-transparent to-secondary relative -mt-20 z-20 pt-20">
+        <section id="agendamento-rapido" className="relative -mt-20 z-20 pb-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-card p-8 rounded-xl shadow-2xl border max-w-5xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
