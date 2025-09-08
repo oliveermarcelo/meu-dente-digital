@@ -1,0 +1,118 @@
+'use server';
+
+import { virtualDentalConsultation } from '@/ai/flows/virtual-dental-consultation';
+import { answerQuestion } from '@/ai/flows/ai-powered-faq';
+import { z } from 'zod';
+
+const consultationSchema = z.object({
+  symptoms: z
+    .string()
+    .min(10, 'Por favor, descreva seus sintomas com mais detalhes.'),
+});
+
+type ConsultationState = {
+  data?: { advice: string; nextSteps: string; } | null;
+  error?: string | null;
+  errors?: { symptoms?: string[] } | null;
+};
+
+export async function getVirtualConsultation(
+  prevState: ConsultationState,
+  formData: FormData
+): Promise<ConsultationState> {
+  const validatedFields = consultationSchema.safeParse({
+    symptoms: formData.get('symptoms'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  try {
+    const result = await virtualDentalConsultation({
+      symptoms: validatedFields.data.symptoms,
+    });
+    return { data: result };
+  } catch (error) {
+    console.error(error);
+    return { error: 'Ocorreu um erro ao processar sua consulta. Tente novamente.' };
+  }
+}
+
+const faqSchema = z.object({
+  question: z.string().min(3, 'Sua pergunta é muito curta.'),
+});
+
+type FaqState = {
+    data?: { answer: string; } | null;
+    error?: string | null;
+    errors?: { question?: string[] } | null;
+};
+
+
+export async function getFaqAnswer(prevState: FaqState, formData: FormData) : Promise<FaqState> {
+  const validatedFields = faqSchema.safeParse({
+    question: formData.get('question'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  try {
+    const result = await answerQuestion({ question: validatedFields.data.question });
+    return { data: result };
+  } catch (error) {
+    console.error(error);
+    return { error: 'Não foi possível encontrar uma resposta. Tente reformular sua pergunta.' };
+  }
+}
+
+const appointmentSchema = z.object({
+  name: z.string().min(2, 'Nome é obrigatório.'),
+  email: z.string().email('Email inválido.'),
+  phone: z.string().min(10, 'Telefone inválido.'),
+  date: z.string().min(1, 'Data é obrigatória'),
+  time: z.string().min(1, 'Horário é obrigatório.'),
+  message: z.string().optional(),
+});
+
+type AppointmentState = {
+    success: boolean;
+    message?: string | null;
+    errors?: {
+        name?: string[];
+        email?: string[];
+        phone?: string[];
+        date?: string[];
+        time?: string[];
+        message?: string[];
+    } | null;
+}
+
+export async function scheduleAppointment(prevState: AppointmentState, formData: FormData): Promise<AppointmentState> {
+  const validatedFields = appointmentSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+    phone: formData.get('phone'),
+    date: formData.get('date'),
+    time: formData.get('time'),
+    message: formData.get('message'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // Here you would integrate with n8n or another service
+  console.log('New Appointment:', validatedFields.data);
+
+  return { success: true, message: 'Agendamento solicitado com sucesso! Entraremos em contato em breve.' };
+}
