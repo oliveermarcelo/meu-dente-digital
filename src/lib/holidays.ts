@@ -1,4 +1,4 @@
-// Lista de feriados nacionais no Brasil (datas fixas e móveis para 2024 e 2025 como exemplo)
+// Lista de feriados nacionais no Brasil (datas fixas e móveis para 2024, 2025 e 2026 como exemplo)
 // Adicione ou remova anos e feriados conforme necessário.
 
 const holidays2024: Date[] = [
@@ -33,8 +33,13 @@ const holidays2025: Date[] = [
   new Date(2025, 11, 25), // Natal
 ];
 
+const holidays2026: Date[] = [
+    new Date(2026, 0, 1),   // Confraternização Universal
+];
+
 
 export const nationalHolidays: Date[] = [
     ...holidays2024,
     ...holidays2025,
+    ...holidays2026,
 ];
