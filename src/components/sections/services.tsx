@@ -4,50 +4,49 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { Stethoscope, Scissors, Syringe, ShieldCheck, HeartPulse, Microscope } from 'lucide-react';
-import { ToothIcon } from '../icons/tooth-icon';
+import { Gem, AlignHorizontalJustifyCenter, Smile, ShieldCheck, Microscope, Scissors, Syringe, HeartPulse } from 'lucide-react';
 import React from "react";
 
 const services = [
   {
     title: "Prótese",
     description: "Recupere a função e a estética do seu sorriso com próteses dentárias personalizadas e de alta qualidade.",
-    icon: <ToothIcon className="w-10 h-10" />,
+    icon: <Gem />,
   },
   {
     title: "Aparelho",
     description: "Soluções ortodônticas modernas e discretas para um sorriso perfeitamente alinhado em qualquer idade.",
-    icon: <Stethoscope className="w-10 h-10" />, // Alternative for braces
+    icon: <AlignHorizontalJustifyCenter />,
   },
   {
     title: "Clareamento",
     description: "Conquiste um sorriso mais branco e radiante com nossas técnicas de clareamento dental seguras e eficazes.",
-    icon: <HeartPulse className="w-10 h-10" />, // Represents cosmetic care
+    icon: <Smile />,
   },
   {
     title: "Periodontia",
     description: "Cuidado especializado para a saúde das suas gengivas, prevenindo e tratando doenças periodontais.",
-    icon: <ShieldCheck className="w-10 h-10" />, // Represents protection
+    icon: <ShieldCheck />,
   },
   {
     title: "Implante",
     description: "A solução definitiva para a perda de dentes, com implantes que se parecem e funcionam como dentes naturais.",
-    icon: <ToothIcon className="w-10 h-10" />,
+    icon: <Gem />, // Using Gem again for consistency with high-value procedures
   },
   {
     title: "Prevenção",
     description: "Mantenha seu sorriso saudável com limpezas regulares, exames e orientação profissional de higiene bucal.",
-    icon: <Microscope className="w-10 h-10" />, // Represents examination
+    icon: <Microscope />,
   },
   {
     title: "Cirurgias",
     description: "Procedimentos cirúrgicos realizados com a máxima segurança e conforto por nossa equipe de especialistas.",
-    icon: <Scissors className="w-10 h-10" />,
+    icon: <Scissors />,
   },
   {
-    title: "Extrações em Geral",
-    description: "Extrações dentárias realizadas de forma segura e cuidadosa, visando sempre o seu bem-estar.",
-    icon: <Syringe className="w-10 h-10" />,
+    title: "Odontopediatria",
+    description: "Cuidado especial e carinhoso para os sorrisos das crianças, garantindo uma base saudável para a vida toda.",
+    icon: <HeartPulse />,
   },
 ];
 
@@ -72,15 +71,15 @@ export default function Services() {
         >
           <CarouselContent className="-ml-4">
             {services.map((service, index) => (
-              <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 group">
-                 <Card className="overflow-hidden h-full rounded-lg shadow-sm hover:shadow-lg hover:border-primary/50 transition-all duration-300 flex flex-col text-center bg-card">
-                   <CardContent className="p-8 flex flex-col flex-grow items-center justify-center">
+              <CarouselItem key={index} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 group">
+                 <Card className="overflow-hidden h-full rounded-lg shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300 flex flex-col text-center bg-card border">
+                   <CardContent className="p-8 flex flex-col flex-grow items-center justify-start">
                     <div className="mb-6 bg-primary/10 text-primary p-4 rounded-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                      {React.cloneElement(service.icon, { className: "w-8 h-8" })}
+                      {React.cloneElement(service.icon, { className: "w-8 h-8 transition-transform duration-300 group-hover:scale-110" })}
                     </div>
                     <h3 className="text-xl font-bold font-headline text-foreground mb-3">{service.title}</h3>
                     <p className="text-muted-foreground text-sm flex-grow mb-6">{service.description}</p>
-                    <Button variant="link" asChild className="p-0 h-auto text-primary">
+                    <Button variant="link" asChild className="p-0 h-auto text-primary font-semibold">
                        <Link href="#agendamento-rapido">
                             Saiba Mais
                        </Link>
