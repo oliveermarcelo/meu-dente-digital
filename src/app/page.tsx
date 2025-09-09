@@ -9,6 +9,7 @@ import Team from '@/components/sections/team';
 import Testimonials from '@/components/sections/testimonials';
 import VirtualConsultation from '@/components/sections/virtual-consultation';
 import Stats from '@/components/sections/stats';
+import ScrollingProcedures from '@/components/sections/scrolling-procedures';
 
 export default function Home() {
   return (
@@ -16,7 +17,12 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <QuickAppointment />
+        <div className='relative z-20'>
+          <div className="w-full -mt-16 pb-16">
+              <ScrollingProcedures />
+          </div>
+          <QuickAppointment />
+        </div>
         <Stats />
         <Services />
         <Team />
