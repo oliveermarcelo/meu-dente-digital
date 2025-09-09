@@ -9,7 +9,7 @@ import { Send, User, Bot, Loader } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
-import { ToothIcon } from '../icons/tooth-icon';
+import { LogoIcon } from '../icons/logo-icon';
 
 type Message = {
   role: 'user' | 'bot' | 'loading';
@@ -88,7 +88,7 @@ export default function Faq() {
                 <div key={index} className={cn('flex items-start gap-3', message.role === 'user' ? 'justify-end' : 'justify-start')}>
                   {message.role !== 'user' && (
                     <Avatar className="w-8 h-8 bg-primary text-primary-foreground flex-shrink-0">
-                      <AvatarFallback><ToothIcon className="w-5 h-5"/></AvatarFallback>
+                      <AvatarFallback className="bg-transparent"><LogoIcon className="w-6 h-6 text-foreground p-1"/></AvatarFallback>
                     </Avatar>
                   )}
                   <div className={cn('max-w-[85%] rounded-lg p-3 text-sm shadow-sm', message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>

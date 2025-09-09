@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
-import { ToothIcon } from '@/components/icons/tooth-icon';
+import { LogoIcon } from '@/components/icons/logo-icon';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -32,14 +32,13 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled ? 'bg-zinc-800 shadow-md' : 'bg-zinc-800'
+        isScrolled ? 'bg-background shadow-md' : 'bg-transparent'
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-white">
-            <ToothIcon className="h-8 w-8 text-primary" />
-            <span className="font-headline">Meu Dente Digital</span>
+            <LogoIcon className={cn("h-16 w-auto", isScrolled ? "text-foreground" : "text-white" )}  />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -47,7 +46,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-white/80 hover:text-primary transition-colors font-medium"
+                className={cn("hover:text-primary transition-colors font-medium", isScrolled ? "text-foreground/80" : "text-white/80")}
               >
                 {link.label}
               </Link>
@@ -61,20 +60,19 @@ export default function Header() {
             <div className="lg:hidden">
               <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-white hover:text-primary hover:bg-zinc-700">
+                  <Button variant="ghost" size="icon" className={cn("hover:text-primary hover:bg-foreground/10", isScrolled ? "text-foreground" : "text-white" )}>
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Abrir menu</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-zinc-800 p-0 text-white border-l-zinc-700">
+                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-card p-0 text-foreground border-l-border">
                   <div className="flex flex-col h-full">
-                    <div className="flex items-center justify-between p-6 border-b border-b-zinc-700">
-                      <Link href="/" className="flex items-center gap-2 text-xl font-bold text-white">
-                        <ToothIcon className="h-7 w-7 text-primary" />
-                        <span className="font-headline">Meu Dente Digital</span>
+                    <div className="flex items-center justify-between p-6 border-b border-b-border">
+                      <Link href="/" className="flex items-center gap-2 text-xl font-bold text-foreground">
+                         <LogoIcon className="h-14 w-auto text-foreground" />
                       </Link>
                        <SheetTrigger asChild>
-                         <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)} className="hover:bg-zinc-700">
+                         <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)} className="hover:bg-accent">
                             <X className="h-6 w-6" />
                             <span className="sr-only">Fechar menu</span>
                           </Button>
@@ -85,14 +83,14 @@ export default function Header() {
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="text-2xl font-medium text-white/80 hover:text-primary transition-colors"
+                          className="text-2xl font-medium text-foreground/80 hover:text-primary transition-colors"
                           onClick={() => setIsMenuOpen(false)}
                         >
                           {link.label}
                         </Link>
                       ))}
                     </nav>
-                    <div className="p-6 border-t border-t-zinc-700">
+                    <div className="p-6 border-t border-t-border">
                       <Button asChild className="w-full" size="lg">
                         <Link href="#agendar" onClick={() => setIsMenuOpen(false)}>Agendar Consulta</Link>
                       </Button>

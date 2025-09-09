@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ToothIcon } from '@/components/icons/tooth-icon';
+import { LogoIcon } from '@/components/icons/logo-icon';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 
 export default function Footer() {
@@ -10,8 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-foreground mb-4">
-              <ToothIcon className="h-8 w-8 text-primary" />
-              <span className="font-headline">Meu Dente Digital</span>
+              <LogoIcon className="h-16 w-auto text-foreground" />
             </Link>
             <p className="text-muted-foreground text-sm">Cuidando do seu sorriso com tecnologia e carinho.</p>
           </div>
