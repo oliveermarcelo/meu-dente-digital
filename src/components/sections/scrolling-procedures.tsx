@@ -24,10 +24,10 @@ const ScrollingProcedures = () => {
     <div className="w-full overflow-hidden container mx-auto px-4 sm:px-6 lg:px-8">
       <div className="relative h-full">
         <div
-          className="absolute inset-0 z-10"
+          className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to right, hsl(var(--background)) 0%, transparent 15%, transparent 85%, hsl(var(--background)) 100%)',
+              'linear-gradient(to right, hsl(var(--background)) 0%, transparent 20%, transparent 80%, hsl(var(--background)) 100%)',
           }}
         />
         <div className="animate-scroll flex gap-12">
