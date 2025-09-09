@@ -122,7 +122,7 @@ export default function QuickAppointment() {
                                             <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
                                         ))}
                                     </SelectContent>
-                                </Select>
+                               _select>
                                 {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                             </div>
                              <div className="space-y-2">
@@ -148,7 +148,7 @@ export default function QuickAppointment() {
                                         initialFocus
                                         locale={ptBR}
                                         disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
-                                        className="[&_button]:text-white [&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary/80"
+                                        className="[&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary/80"
                                         />
                                     </PopoverContent>
                                 </Popover>
@@ -159,7 +159,7 @@ export default function QuickAppointment() {
                                <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
                                   <SelectTrigger id="quick-time" className="bg-zinc-900 border-zinc-700 text-white">
                                      <SelectValue placeholder="Selecione um horário" />
-                                  </Trigger>
+                                  </SelectTrigger>
                                   <SelectContent className="bg-zinc-900 border-zinc-700 text-white">
                                      <SelectItem value="manha">Manhã</SelectItem>
                                      <SelectItem value="tarde">Tarde</SelectItem>
