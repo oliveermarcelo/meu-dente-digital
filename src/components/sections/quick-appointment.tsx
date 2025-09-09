@@ -148,7 +148,7 @@ export default function QuickAppointment() {
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-4xl mx-auto">
+                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-5xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-6">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
@@ -169,7 +169,7 @@ export default function QuickAppointment() {
                                       <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
                                       {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                                   </div>
-                                   <Button type="button" onClick={nextStep} size="lg">
+                                   <Button type="button" onClick={nextStep} size="lg" className="w-full md:w-auto">
                                         Próximo <ArrowRight className="ml-2 h-4 w-4"/>
                                     </Button>
                                 </div>
@@ -179,7 +179,7 @@ export default function QuickAppointment() {
                         {step === 2 && (
                              <div className="space-y-4 animate-in fade-in">
                                 <Label className="text-sm font-medium text-center block">Etapa 2 de 3: Onde nos encontrar</Label>
-                                <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
                                         <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
@@ -208,14 +208,14 @@ export default function QuickAppointment() {
                                         </Select>
                                         {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                                     </div>
-                                     <div className="flex gap-2">
-                                        <Button type="button" variant="outline" onClick={prevStep}>
-                                            Voltar
-                                        </Button>
-                                        <Button type="button" onClick={nextStep}>
-                                            Próximo
-                                        </Button>
-                                     </div>
+                                </div>
+                                <div className="flex justify-end gap-2">
+                                    <Button type="button" variant="outline" onClick={prevStep}>
+                                        Voltar
+                                    </Button>
+                                    <Button type="button" onClick={nextStep}>
+                                        Próximo <ArrowRight className="ml-2 h-4 w-4"/>
+                                    </Button>
                                 </div>
                             </div>
                         )}
@@ -283,7 +283,10 @@ export default function QuickAppointment() {
                                     </Select>
                                     {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
                                 </div>
-                                 <div className="flex justify-end pt-4">
+                                 <div className="flex justify-end pt-4 gap-2">
+                                     <Button type="button" variant="outline" onClick={prevStep}>
+                                            Voltar
+                                     </Button>
                                      <SubmitButton onPrev={prevStep} />
                                  </div>
                             </div>
@@ -294,3 +297,5 @@ export default function QuickAppointment() {
         </section>
     )
 }
+
+    
