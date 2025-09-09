@@ -163,49 +163,53 @@ export default function QuickAppointment() {
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
-                                <div className="space-y-2">
-                                    <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
-                                    <Input id="quick-name" name="name" placeholder="Seu nome completo" />
-                                    {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
-                                    <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
-                                    {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
+                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  <div className="space-y-2">
+                                      <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
+                                      <Input id="quick-name" name="name" placeholder="Seu nome completo" />
+                                      {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
+                                  </div>
+                                  <div className="space-y-2">
+                                      <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
+                                      <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
+                                      {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
+                                  </div>
                                 </div>
                             </div>
                         )}
 
                         {step === 2 && (
                             <div className="space-y-4 animate-in fade-in">
-                               <div className="space-y-2">
-                                    <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
-                                    <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
-                                        <SelectTrigger id="quick-city">
-                                            <SelectValue placeholder="Selecione a cidade" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {Object.keys(unitsData).map(city => (
-                                                <SelectItem key={city} value={city}>{city}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                    {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
-                                </div>
-                                
-                                <div className="space-y-2">
-                                    <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
-                                    <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
-                                        <SelectTrigger id="quick-unit">
-                                            <SelectValue placeholder="Selecione a unidade" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {availableUnits.map(unit => (
-                                                <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                    {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
+                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  <div className="space-y-2">
+                                        <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
+                                        <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
+                                            <SelectTrigger id="quick-city">
+                                                <SelectValue placeholder="Selecione a cidade" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {Object.keys(unitsData).map(city => (
+                                                    <SelectItem key={city} value={city}>{city}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
+                                    </div>
+                                    
+                                    <div className="space-y-2">
+                                        <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
+                                        <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
+                                            <SelectTrigger id="quick-unit">
+                                                <SelectValue placeholder="Selecione a unidade" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {availableUnits.map(unit => (
+                                                    <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
+                                    </div>
                                 </div>
                             </div>
                         )}
@@ -284,7 +288,7 @@ export default function QuickAppointment() {
                             ) : <div />}
 
                             {step < 3 ? (
-                               <Button type="button" onClick={nextStep} className="w-1/3">
+                               <Button type="button" onClick={nextStep} className="w-1/3 ml-auto">
                                     Próximo
                                     <ArrowRight className="ml-2 h-4 w-4"/>
                                 </Button>
