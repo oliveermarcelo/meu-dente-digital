@@ -27,7 +27,7 @@ export default function Stats() {
     return (
         <section className="bg-secondary/50 py-16">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-x-4 text-center">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-x-2 text-center">
                     {stats.map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center">
                             {stat.icon}
