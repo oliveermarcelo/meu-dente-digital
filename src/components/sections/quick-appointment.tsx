@@ -137,8 +137,7 @@ export default function QuickAppointment() {
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
-                            {/* Coluna 1 */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
                                 <Input id="quick-name" name="name" placeholder="Seu nome completo" />
