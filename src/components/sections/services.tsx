@@ -4,11 +4,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse } from 'lucide-react';
+import { AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse, Gem } from 'lucide-react';
 import React from "react";
 import { ToothIcon } from "../icons/tooth-icon";
 
-const services = [
+export const services = [
   {
     title: "Implante",
     description: "A solução definitiva para a perda de dentes, com implantes que se parecem e funcionam como dentes naturais.",

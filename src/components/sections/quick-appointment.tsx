@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock } from 'lucide-react';
 import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
+import { ToothIcon } from '@/components/icons/tooth-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -17,6 +18,8 @@ import { ptBR } from "date-fns/locale"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { unitsData } from '@/lib/units';
 import { nationalHolidays } from '@/lib/holidays';
+import { services } from './services';
+
 
 declare global {
     interface Window {
@@ -67,6 +70,7 @@ export default function QuickAppointment() {
     const [selectedCity, setSelectedCity] = useState<string>('');
     const [selectedUnit, setSelectedUnit] = useState<string>('');
     const [selectedTime, setSelectedTime] = useState<string>('');
+    const [selectedTreatment, setSelectedTreatment] = useState<string>('');
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
     
@@ -102,6 +106,7 @@ export default function QuickAppointment() {
             setSelectedCity('');
             setSelectedUnit('');
             setSelectedTime('');
+            setSelectedTreatment('');
         } else if (state.errors) {
             // No toast for validation errors, they are displayed inline
         }
@@ -126,25 +131,27 @@ export default function QuickAppointment() {
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card text-card-foreground p-8 rounded-xl shadow-2xl border max-w-4xl mx-auto">
+                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-4xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+                            {/* Coluna 1 */}
                             <div className="space-y-2">
-                                <Label htmlFor="quick-name" className="flex items-center gap-2"><User size={16}/> Nome</Label>
+                                <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
                                 <Input id="quick-name" name="name" placeholder="Seu nome completo" />
                                 {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                             </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="quick-phone" className="flex items-center gap-2"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
+                             <div className="space-y-2">
+                                <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
                                 <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
                                 {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                             </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="quick-city" className="flex items-center gap-2"><MapPin size={16}/> Cidade</Label>
+
+                            <div className="space-y-2">
+                                <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
                                 <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
                                     <SelectTrigger id="quick-city">
                                         <SelectValue placeholder="Selecione a cidade" />
@@ -157,8 +164,9 @@ export default function QuickAppointment() {
                                 </Select>
                                 {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
                             </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="quick-unit" className="flex items-center gap-2"><MapPin size={16}/> Unidade</Label>
+                            
+                            <div className="space-y-2">
+                                <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
                                 <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
                                     <SelectTrigger id="quick-unit">
                                         <SelectValue placeholder="Selecione a unidade" />
@@ -171,8 +179,9 @@ export default function QuickAppointment() {
                                 </Select>
                                 {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                             </div>
+
                              <div className="space-y-2">
-                                 <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
+                                 <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
                                  <Popover>
                                     <PopoverTrigger asChild>
                                         <Button
@@ -199,8 +208,9 @@ export default function QuickAppointment() {
                                 </Popover>
                                 {state.errors?.date && <p className="text-xs text-destructive pt-1">{state.errors.date[0]}</p>}
                             </div>
+                            
                             <div className="space-y-2">
-                               <Label htmlFor="quick-time" className="flex items-center gap-2"><Clock size={16}/> Horário de Preferência</Label>
+                               <Label htmlFor="quick-time" className="flex items-center gap-2 text-sm font-medium"><Clock size={16}/> Horário de Preferência</Label>
                                <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
                                   <SelectTrigger id="quick-time">
                                      <SelectValue placeholder="Selecione um horário" />
@@ -212,6 +222,22 @@ export default function QuickAppointment() {
                                   </SelectContent>
                                </Select>
                                {state.errors?.time && <p className="text-xs text-destructive pt-1">{state.errors.time[0]}</p>}
+                            </div>
+
+                             <div className="space-y-2 md:col-span-2">
+                               <Label htmlFor="quick-treatment" className="flex items-center gap-2 text-sm font-medium"><ToothIcon className="w-4 h-4"/> Tratamento de Interesse</Label>
+                               <Select name="treatment" value={selectedTreatment} onValueChange={setSelectedTreatment}>
+                                  <SelectTrigger id="quick-treatment">
+                                     <SelectValue placeholder="Selecione um tratamento" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                     {services.map(service => (
+                                         <SelectItem key={service.title} value={service.title}>{service.title}</SelectItem>
+                                     ))}
+                                     <SelectItem value="outros">Outro / Avaliação</SelectItem>
+                                  </SelectContent>
+                               </Select>
+                               {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
                             </div>
                         </div>
                         

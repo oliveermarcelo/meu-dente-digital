@@ -79,7 +79,7 @@ const appointmentSchema = z.object({
   unit: z.string().min(1, 'Unidade é obrigatória.'),
   date: z.string().min(1, 'Data é obrigatória.'),
   time: z.string().min(1, 'Horário é obrigatório.'),
-  message: z.string().optional(),
+  treatment: z.string().min(1, 'Selecione um tratamento.'),
 });
 
 type AppointmentState = {
@@ -92,7 +92,7 @@ type AppointmentState = {
         unit?: string[];
         date?: string[];
         time?: string[];
-        message?: string[];
+        treatment?: string[];
     } | null;
 }
 
@@ -138,7 +138,7 @@ export async function scheduleAppointment(prevState: AppointmentState, formData:
     unit: formData.get('unit'),
     date: formData.get('date'),
     time: formData.get('time'),
-    message: formData.get('message'),
+    treatment: formData.get('treatment'),
   });
 
   if (!validatedFields.success) {
