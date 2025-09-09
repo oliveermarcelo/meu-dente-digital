@@ -5,7 +5,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { WhatsappIcon } from "../icons/whatsapp-icon";
 
 const services = [
   {
@@ -96,7 +96,7 @@ export default function Services() {
                     <p className="text-muted-foreground text-sm flex-grow mb-4">{service.description}</p>
                     <Button variant="link" asChild className="p-0 h-auto self-start text-primary">
                        <Link href="#agendamento-rapido">
-                            Saiba Mais <ArrowRight className="ml-2 h-4 w-4" />
+                            Saiba Mais <WhatsappIcon className="ml-2 h-4 w-4" />
                        </Link>
                     </Button>
                   </CardContent>
