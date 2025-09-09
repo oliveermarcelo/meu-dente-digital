@@ -1,9 +1,10 @@
 import { BriefcaseMedical, Smile, Users, MapPin } from "lucide-react";
 import AnimatedCounter from "@/components/ui/animated-counter";
+import { ToothIcon } from "../icons/tooth-icon";
 
 const stats = [
     {
-        icon: <Smile className="h-8 w-8 text-primary" />,
+        icon: <ToothIcon className="h-8 w-8 text-primary" />,
         value: 10,
         prefix: "",
         suffix: "+",
