@@ -33,7 +33,7 @@ export default function Hero() {
             </Button>
           </div>
         </div>
-        <div className="w-full absolute bottom-40">
+        <div className="w-full absolute bottom-32">
             <ScrollingProcedures />
         </div>
       </div>
