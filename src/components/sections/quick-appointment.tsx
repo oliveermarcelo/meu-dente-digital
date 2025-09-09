@@ -16,6 +16,7 @@ import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { unitsData } from '@/lib/units';
+import { nationalHolidays } from '@/lib/holidays';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -38,6 +39,14 @@ export default function QuickAppointment() {
     const [selectedUnit, setSelectedUnit] = useState<string>('');
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
+    
+    const isHoliday = (day: Date) => {
+        return nationalHolidays.some(holiday => 
+            holiday.getDate() === day.getDate() &&
+            holiday.getMonth() === day.getMonth() &&
+            holiday.getFullYear() === day.getFullYear()
+        );
+    }
 
     useEffect(() => {
         if (state.success && state.message) {
@@ -135,7 +144,7 @@ export default function QuickAppointment() {
                                     onSelect={setDate}
                                     initialFocus
                                     locale={ptBR}
-                                    disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1))}
+                                    disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
                                     />
                                 </PopoverContent>
                             </Popover>
