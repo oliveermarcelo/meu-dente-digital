@@ -1,23 +1,23 @@
-import { BriefcaseMedical, HeartPulse, ShieldCheck, Video } from "lucide-react";
+import { BriefcaseMedical, Smile, Users, MapPin } from "lucide-react";
 
 const stats = [
     {
-        icon: <ShieldCheck className="h-10 w-10 text-white" />,
+        icon: <Smile className="h-10 w-10 text-primary" />,
         value: "10+",
-        label: "Anos no mercado",
+        label: "Anos de experiência",
     },
     {
-        icon: <BriefcaseMedical className="h-10 w-10 text-white" />,
-        value: "+300Mil",
+        icon: <Users className="h-10 w-10 text-primary" />,
+        value: "+300 Mil",
         label: "Pacientes atendidos",
     },
     {
-        icon: <HeartPulse className="h-10 w-10 text-white" />,
-        value: "100%",
+        icon: <BriefcaseMedical className="h-10 w-10 text-primary" />,
+        value: "98%",
         label: "Satisfação dos clientes",
     },
     {
-        icon: <Video className="h-10 w-10 text-white" />,
+        icon: <MapPin className="h-10 w-10 text-primary" />,
         value: "13+",
         label: "Clínicas pelo Brasil",
     },
@@ -25,14 +25,14 @@ const stats = [
 
 export default function Stats() {
     return (
-        <section className="bg-primary text-primary-foreground py-16">
+        <section className="bg-secondary/50 py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 sm:gap-8 text-center">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 sm:gap-8 text-center">
                     {stats.map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center">
                             {stat.icon}
-                            <p className="text-4xl sm:text-5xl font-bold mt-4">{stat.value}</p>
-                            <p className="mt-2 text-base font-light">{stat.label}</p>
+                            <p className="text-4xl sm:text-5xl font-extrabold text-foreground mt-4">{stat.value}</p>
+                            <p className="mt-2 text-base text-muted-foreground">{stat.label}</p>
                         </div>
                     ))}
                 </div>
