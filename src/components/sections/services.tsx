@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { Gem, AlignHorizontalJustifyCenter, Smile, ShieldCheck, Microscope, Scissors, HeartPulse } from 'lucide-react';
+import { Gem, AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse } from 'lucide-react';
 import React from "react";
 
 const services = [
@@ -69,7 +69,7 @@ export default function Services() {
                  <Card className="h-full rounded-lg shadow-sm hover:border-primary transition-colors duration-300 flex flex-col text-center bg-card border">
                    <CardContent className="p-8 flex flex-col flex-grow items-center justify-start">
                     <div className="mb-6 bg-primary/10 text-primary w-16 h-16 rounded-full flex items-center justify-center">
-                      {React.cloneElement(service.icon, { className: "w-8 h-8" })}
+                      {React.cloneElement(service.icon, { className: "w-8 h-8", strokeWidth: 1.5 })}
                     </div>
                     <h3 className="text-xl font-bold font-headline text-foreground mb-3">{service.title}</h3>
                     <p className="text-muted-foreground text-sm flex-grow mb-6">{service.description}</p>
