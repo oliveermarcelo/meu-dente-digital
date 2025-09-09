@@ -149,7 +149,7 @@ export default function QuickAppointment() {
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-2xl mx-auto">
+                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-3xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-6">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
@@ -279,16 +279,16 @@ export default function QuickAppointment() {
                             </div>
                         )}
                         
-                        <div className="flex justify-between gap-4 pt-4">
-                            {step > 1 ? (
-                                <Button type="button" variant="outline" onClick={prevStep} className="w-1/3">
+                        <div className={cn("flex pt-4", step > 1 ? "justify-between" : "justify-end")}>
+                            {step > 1 && (
+                                <Button type="button" variant="outline" onClick={prevStep}>
                                     <ArrowLeft className="mr-2 h-4 w-4"/>
                                     Voltar
                                 </Button>
-                            ) : <div />}
+                            )}
 
                             {step < 3 ? (
-                               <Button type="button" onClick={nextStep} className="w-1/3 ml-auto">
+                               <Button type="button" onClick={nextStep}>
                                     Próximo
                                     <ArrowRight className="ml-2 h-4 w-4"/>
                                 </Button>
