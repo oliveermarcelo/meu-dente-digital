@@ -4,28 +4,28 @@ import { ToothIcon } from "../icons/tooth-icon";
 
 const stats = [
     {
-        icon: <ToothIcon className="h-8 w-8 text-primary" />,
+        icon: <ToothIcon className="h-8 w-8 text-primary" strokeWidth={1.5}/>,
         value: 10,
         prefix: "",
         suffix: "+",
         label: "Anos de experiência",
     },
     {
-        icon: <Users className="h-8 w-8 text-primary" />,
+        icon: <Users className="h-8 w-8 text-primary" strokeWidth={1.5} />,
         value: 300000,
         prefix: "+",
         suffix: "",
         label: "Pacientes atendidos",
     },
     {
-        icon: <BriefcaseMedical className="h-8 w-8 text-primary" />,
+        icon: <BriefcaseMedical className="h-8 w-8 text-primary" strokeWidth={1.5} />,
         value: 98,
         prefix: "",
         suffix: "%",
         label: "Satisfação dos clientes",
     },
     {
-        icon: <MapPin className="h-8 w-8 text-primary" />,
+        icon: <MapPin className="h-8 w-8 text-primary" strokeWidth={1.5} />,
         value: 13,
         prefix: "",
         suffix: "+",

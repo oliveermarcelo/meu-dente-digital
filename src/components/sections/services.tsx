@@ -4,14 +4,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { Gem, AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse } from 'lucide-react';
+import { AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse } from 'lucide-react';
 import React from "react";
+import { ToothIcon } from "../icons/tooth-icon";
 
 const services = [
   {
     title: "Implante",
     description: "A solução definitiva para a perda de dentes, com implantes que se parecem e funcionam como dentes naturais.",
-    icon: <Gem />,
+    icon: <ToothIcon />,
   },
   {
     title: "Prevenção",
@@ -41,7 +42,7 @@ const services = [
   {
     title: "Prótese",
     description: "Recupere a função e a estética do seu sorriso com próteses dentárias personalizadas e de alta qualidade.",
-    icon: <Gem />, // Using Gem again for consistency with high-value procedures
+    icon: <ToothIcon />,
   },
 ];
 
