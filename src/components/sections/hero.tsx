@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import ScrollingProcedures from './scrolling-procedures';
 
 export default function Hero() {
   return (
@@ -33,6 +34,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+       <ScrollingProcedures />
     </section>
   );
 }
