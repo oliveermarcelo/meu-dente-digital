@@ -16,8 +16,8 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <div className="max-w-2xl mx-auto">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col justify-center items-center h-full">
+         <div className="max-w-2xl mx-auto">
            <h1 className="text-4xl font-extrabold tracking-tight font-headline text-foreground sm:text-5xl md:text-6xl">
             O sorriso que você sempre sonhou, <span className="text-primary">agora é realidade</span>.
           </h1>
@@ -26,15 +26,17 @@ export default function Hero() {
           </p>
           <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
             <Button size="lg" asChild>
-              <Link href="#agendar">Agende sua Avaliação</Link>
+              <Link href="#agendamento-rapido">Agende sua Avaliação</Link>
             </Button>
             <Button size="lg" variant="secondary" asChild>
               <Link href="#servicos">Nossos Serviços</Link>
             </Button>
           </div>
         </div>
+        <div className="w-full absolute bottom-40">
+            <ScrollingProcedures />
+        </div>
       </div>
-       <ScrollingProcedures />
     </section>
   );
 }
