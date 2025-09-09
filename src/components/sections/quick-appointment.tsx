@@ -1,17 +1,18 @@
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { scheduleAppointment } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 import { ToothIcon } from '@/components/icons/tooth-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
@@ -71,6 +72,7 @@ export default function QuickAppointment() {
     const [selectedUnit, setSelectedUnit] = useState<string>('');
     const [selectedTime, setSelectedTime] = useState<string>('');
     const [selectedTreatment, setSelectedTreatment] = useState<string>('');
+    const [step, setStep] = useState(1);
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
     
@@ -107,8 +109,16 @@ export default function QuickAppointment() {
             setSelectedUnit('');
             setSelectedTime('');
             setSelectedTreatment('');
+            setStep(1);
         } else if (state.errors) {
-            // No toast for validation errors, they are displayed inline
+            // Find the first field with an error and go to that step
+            if (state.errors.name || state.errors.phone) {
+                setStep(1);
+            } else if (state.errors.city || state.errors.unit) {
+                setStep(2);
+            } else if (state.errors.date || state.errors.time || state.errors.treatment) {
+                setStep(3);
+            }
         }
         else if (!state.success && state.message) {
             toast({
@@ -128,119 +138,160 @@ export default function QuickAppointment() {
         // This is a dummy action. The real action is dispatched in handleFormSubmit.
     };
 
+    const nextStep = () => setStep((s) => s + 1);
+    const prevStep = () => setStep((s) => s - 1);
+
+    const progressValue = useMemo(() => {
+        return (step / 3) * 100;
+    }, [step]);
+
+
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-4xl mx-auto">
+                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-2xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
-                    <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                    <p className="text-muted-foreground text-center mb-6">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                    
+                    <div className="mb-8 space-y-2">
+                        <Progress value={progressValue} className="h-2" />
+                        <p className="text-xs text-muted-foreground text-center">Etapa {step} de 3</p>
+                    </div>
+
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
-                                <Input id="quick-name" name="name" placeholder="Seu nome completo" />
-                                {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
+                        {step === 1 && (
+                            <div className="space-y-4 animate-in fade-in">
+                                <div className="space-y-2">
+                                    <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
+                                    <Input id="quick-name" name="name" placeholder="Seu nome completo" />
+                                    {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
+                                    <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
+                                    {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
+                                </div>
                             </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
-                                <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
-                                {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
-                            </div>
+                        )}
 
-                            <div className="space-y-2">
-                                <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
-                                <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
-                                    <SelectTrigger id="quick-city">
-                                        <SelectValue placeholder="Selecione a cidade" />
+                        {step === 2 && (
+                            <div className="space-y-4 animate-in fade-in">
+                               <div className="space-y-2">
+                                    <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
+                                    <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
+                                        <SelectTrigger id="quick-city">
+                                            <SelectValue placeholder="Selecione a cidade" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {Object.keys(unitsData).map(city => (
+                                                <SelectItem key={city} value={city}>{city}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
+                                </div>
+                                
+                                <div className="space-y-2">
+                                    <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
+                                    <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
+                                        <SelectTrigger id="quick-unit">
+                                            <SelectValue placeholder="Selecione a unidade" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {availableUnits.map(unit => (
+                                                <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
+                                </div>
+                            </div>
+                        )}
+
+                        {step === 3 && (
+                            <div className="space-y-4 animate-in fade-in">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                     <div className="space-y-2">
+                                        <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
+                                        <Popover>
+                                            <PopoverTrigger asChild>
+                                                <Button
+                                                variant={"outline"}
+                                                className={cn(
+                                                    "w-full justify-start text-left font-normal",
+                                                    !date && "text-muted-foreground"
+                                                )}
+                                                >
+                                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                                {date ? format(date, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
+                                                </Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-auto p-0">
+                                                <Calendar
+                                                mode="single"
+                                                selected={date}
+                                                onSelect={setDate}
+                                                initialFocus
+                                                locale={ptBR}
+                                                disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
+                                                />
+                                            </PopoverContent>
+                                        </Popover>
+                                        {state.errors?.date && <p className="text-xs text-destructive pt-1">{state.errors.date[0]}</p>}
+                                    </div>
+                                    
+                                    <div className="space-y-2">
+                                    <Label htmlFor="quick-time" className="flex items-center gap-2 text-sm font-medium"><Clock size={16}/> Horário de Preferência</Label>
+                                    <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
+                                        <SelectTrigger id="quick-time">
+                                            <SelectValue placeholder="Selecione" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="manha">Manhã</SelectItem>
+                                            <SelectItem value="tarde">Tarde</SelectItem>
+                                            <SelectItem value="qualquer">Qualquer Horário</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    {state.errors?.time && <p className="text-xs text-destructive pt-1">{state.errors.time[0]}</p>}
+                                    </div>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="quick-treatment" className="flex items-center gap-2 text-sm font-medium"><ToothIcon className="w-4 h-4"/> Tratamento de Interesse</Label>
+                                    <Select name="treatment" value={selectedTreatment} onValueChange={setSelectedTreatment}>
+                                    <SelectTrigger id="quick-treatment">
+                                        <SelectValue placeholder="Selecione um tratamento" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {Object.keys(unitsData).map(city => (
-                                            <SelectItem key={city} value={city}>{city}</SelectItem>
+                                        {services.map(service => (
+                                            <SelectItem key={service.title} value={service.title}>{service.title}</SelectItem>
                                         ))}
+                                        <SelectItem value="outros">Outro / Avaliação</SelectItem>
                                     </SelectContent>
-                                </Select>
-                                {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
+                                    </Select>
+                                    {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
+                                </div>
                             </div>
-                            
-                            <div className="space-y-2">
-                                <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
-                                <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
-                                    <SelectTrigger id="quick-unit">
-                                        <SelectValue placeholder="Selecione a unidade" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {availableUnits.map(unit => (
-                                            <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
-                            </div>
-
-                             <div className="space-y-2">
-                                 <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
-                                 <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button
-                                        variant={"outline"}
-                                        className={cn(
-                                            "w-full justify-start text-left font-normal",
-                                            !date && "text-muted-foreground"
-                                        )}
-                                        >
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {date ? format(date, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0">
-                                        <Calendar
-                                        mode="single"
-                                        selected={date}
-                                        onSelect={setDate}
-                                        initialFocus
-                                        locale={ptBR}
-                                        disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
-                                        />
-                                    </PopoverContent>
-                                </Popover>
-                                {state.errors?.date && <p className="text-xs text-destructive pt-1">{state.errors.date[0]}</p>}
-                            </div>
-                            
-                            <div className="space-y-2">
-                               <Label htmlFor="quick-time" className="flex items-center gap-2 text-sm font-medium"><Clock size={16}/> Horário de Preferência</Label>
-                               <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
-                                  <SelectTrigger id="quick-time">
-                                     <SelectValue placeholder="Selecione um horário" />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                     <SelectItem value="manha">Manhã</SelectItem>
-                                     <SelectItem value="tarde">Tarde</SelectItem>
-                                     <SelectItem value="qualquer">Qualquer Horário</SelectItem>
-                                  </SelectContent>
-                               </Select>
-                               {state.errors?.time && <p className="text-xs text-destructive pt-1">{state.errors.time[0]}</p>}
-                            </div>
-
-                             <div className="space-y-2 md:col-span-2">
-                               <Label htmlFor="quick-treatment" className="flex items-center gap-2 text-sm font-medium"><ToothIcon className="w-4 h-4"/> Tratamento de Interesse</Label>
-                               <Select name="treatment" value={selectedTreatment} onValueChange={setSelectedTreatment}>
-                                  <SelectTrigger id="quick-treatment">
-                                     <SelectValue placeholder="Selecione um tratamento" />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                     {services.map(service => (
-                                         <SelectItem key={service.title} value={service.title}>{service.title}</SelectItem>
-                                     ))}
-                                     <SelectItem value="outros">Outro / Avaliação</SelectItem>
-                                  </SelectContent>
-                               </Select>
-                               {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
-                            </div>
-                        </div>
+                        )}
                         
-                         <SubmitButton />
+                        <div className="flex justify-between gap-4 pt-4">
+                            {step > 1 ? (
+                                <Button type="button" variant="outline" onClick={prevStep} className="w-1/3">
+                                    <ArrowLeft className="mr-2 h-4 w-4"/>
+                                    Voltar
+                                </Button>
+                            ) : <div />}
+
+                            {step < 3 ? (
+                               <Button type="button" onClick={nextStep} className="w-1/3">
+                                    Próximo
+                                    <ArrowRight className="ml-2 h-4 w-4"/>
+                                </Button>
+                            ) : (
+                                <SubmitButton />
+                            )}
+                        </div>
                     </form>
                 </div>
             </div>
