@@ -18,7 +18,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <div className='relative z-20'>
-          <div className="w-full -mt-16 pb-16">
+          <div className="w-full -mt-10 pb-10">
               <ScrollingProcedures />
           </div>
           <QuickAppointment />
