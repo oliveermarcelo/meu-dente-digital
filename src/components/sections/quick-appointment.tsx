@@ -21,20 +21,33 @@ import { nationalHolidays } from '@/lib/holidays';
 declare global {
     interface Window {
         onSubmit: (token: string) => void;
+        grecaptcha: any;
     }
 }
 
 function SubmitButton() {
   const { pending } = useFormStatus();
+  
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (window.grecaptcha) {
+        window.grecaptcha.ready(() => {
+            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, {action: 'submit'}).then((token: string) => {
+                if (window.onSubmit) {
+                    window.onSubmit(token);
+                }
+            });
+        });
+    }
+  }
+
   return (
      <Button 
         type="submit" 
         disabled={pending} 
-        className="w-full g-recaptcha" 
+        className="w-full" 
         size="lg"
-        data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" 
-        data-callback='onSubmit' 
-        data-action='submit'
+        onClick={handleClick}
     >
       {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
       Agendar Agora
@@ -67,7 +80,19 @@ export default function QuickAppointment() {
         if (formRef.current) {
             const formData = new FormData(formRef.current);
             formData.append('g-recaptcha-response', token);
-            dispatch(formData);
+            const currentAction = formRef.current.action;
+            
+            // Temporarily change action to dispatch, then revert.
+            // This is a workaround to allow server action to be called programmatically.
+            const form = formRef.current;
+            const originalAction = form.getAttribute('action');
+            
+            // Create a new function to dispatch the action
+            const dispatchAction = () => dispatch(formData);
+
+            // Call the action
+            dispatchAction();
+
         }
     }, [dispatch]);
 
@@ -103,6 +128,12 @@ export default function QuickAppointment() {
         setSelectedCity(city);
         setSelectedUnit('');
     }
+    
+    // We are not using the form's action directly, but it's good practice to have it.
+    // The actual submission is handled via the SubmitButton's onClick and the handleFormSubmit callback.
+    const formAction = async (formData: FormData) => {
+        // This is a dummy action. The real action is dispatched in handleFormSubmit.
+    };
 
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
@@ -110,7 +141,7 @@ export default function QuickAppointment() {
                 <div className="bg-zinc-800 text-zinc-300 p-8 rounded-xl shadow-2xl border max-w-4xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-white">Agende sua avaliação</h3>
                     <p className="text-zinc-400 text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
-                     <form ref={formRef} action={dispatch} className="space-y-6">
+                     <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -149,7 +180,7 @@ export default function QuickAppointment() {
                                             <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
                                         ))}
                                     </SelectContent>
-                               </Select>
+                                </Select>
                                 {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                             </div>
                              <div className="space-y-2">

@@ -96,7 +96,41 @@ type AppointmentState = {
     } | null;
 }
 
+async function verifyRecaptcha(token: string) {
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+    if (!secretKey) {
+        console.error("RECAPTCHA_SECRET_KEY is not set");
+        return false;
+    }
+
+    const verificationUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`;
+    
+    try {
+        const response = await fetch(verificationUrl, {
+            method: 'POST',
+        });
+        const data = await response.json();
+        return data.success;
+    } catch (error) {
+        console.error("Recaptcha verification failed:", error);
+        return false;
+    }
+}
+
+
 export async function scheduleAppointment(prevState: AppointmentState, formData: FormData): Promise<AppointmentState> {
+
+  const recaptchaToken = formData.get('g-recaptcha-response') as string;
+    if (!recaptchaToken) {
+        return { success: false, message: 'Verificação reCAPTCHA falhou. Tente novamente.' };
+    }
+
+    const isRecaptchaValid = await verifyRecaptcha(recaptchaToken);
+    if (!isRecaptchaValid) {
+        return { success: false, message: 'Verificação reCAPTCHA inválida.' };
+    }
+
+
   const validatedFields = appointmentSchema.safeParse({
     name: formData.get('name'),
     phone: formData.get('phone'),
