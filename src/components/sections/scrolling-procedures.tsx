@@ -18,28 +18,27 @@ const procedures = [
 ];
 
 const ScrollingProcedures = () => {
+  // Duplicar a lista para criar o efeito de loop infinito
   const duplicatedProcedures = [...procedures, ...procedures, ...procedures];
 
   return (
-    <div className="w-full overflow-hidden container mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="relative h-full">
-        <div
-          className="absolute inset-0 z-10 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(to right, hsl(var(--background)) 0%, transparent 20%, transparent 80%, hsl(var(--background)) 100%)',
-          }}
-        />
-        <div className="animate-scroll flex gap-12">
-          {duplicatedProcedures.map((procedure, index) => (
-            <div key={index} className="flex-shrink-0 flex items-center gap-2">
-              <CheckCircle className="h-5 w-5 text-primary" />
-              <span className="text-lg font-medium text-foreground/80 whitespace-nowrap">
-                {procedure}
-              </span>
-            </div>
-          ))}
-        </div>
+    <div className="w-full max-w-4xl mx-auto overflow-hidden relative h-10">
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to right, hsl(var(--background)) 0%, transparent 15%, transparent 85%, hsl(var(--background)) 100%)',
+        }}
+      />
+      <div className="absolute top-0 left-0 flex animate-scroll">
+        {duplicatedProcedures.map((procedure, index) => (
+          <div key={index} className="flex-shrink-0 flex items-center gap-2 mx-6">
+            <CheckCircle className="h-5 w-5 text-primary" />
+            <span className="text-lg font-medium text-foreground/80 whitespace-nowrap">
+              {procedure}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
