@@ -12,7 +12,6 @@ export default function Hero() {
           data-ai-hint="clinic interior"
           fill
           className="object-cover"
-          priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-secondary via-background/80 to-transparent" />
         <div className="absolute inset-0 bg-background/30" />
