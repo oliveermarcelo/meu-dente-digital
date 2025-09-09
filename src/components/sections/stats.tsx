@@ -1,24 +1,33 @@
 import { BriefcaseMedical, Smile, Users, MapPin } from "lucide-react";
+import AnimatedCounter from "@/components/ui/animated-counter";
 
 const stats = [
     {
         icon: <Smile className="h-8 w-8 text-primary" />,
-        value: "10+",
+        value: 10,
+        prefix: "",
+        suffix: "+",
         label: "Anos de experiência",
     },
     {
         icon: <Users className="h-8 w-8 text-primary" />,
-        value: "+300 Mil",
+        value: 300000,
+        prefix: "+",
+        suffix: "",
         label: "Pacientes atendidos",
     },
     {
         icon: <BriefcaseMedical className="h-8 w-8 text-primary" />,
-        value: "98%",
+        value: 98,
+        prefix: "",
+        suffix: "%",
         label: "Satisfação dos clientes",
     },
     {
         icon: <MapPin className="h-8 w-8 text-primary" />,
-        value: "13+",
+        value: 13,
+        prefix: "",
+        suffix: "+",
         label: "Clínicas pelo Brasil",
     },
 ]
@@ -31,7 +40,13 @@ export default function Stats() {
                     {stats.map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center">
                             {stat.icon}
-                            <p className="text-3xl sm:text-4xl font-extrabold text-foreground mt-3">{stat.value}</p>
+                            <p className="text-3xl sm:text-4xl font-extrabold text-foreground mt-3">
+                                <AnimatedCounter 
+                                    end={stat.value} 
+                                    prefix={stat.prefix} 
+                                    suffix={stat.suffix} 
+                                />
+                            </p>
                             <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
                         </div>
                     ))}
