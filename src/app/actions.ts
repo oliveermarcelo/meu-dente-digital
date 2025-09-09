@@ -77,7 +77,7 @@ const appointmentSchema = z.object({
   phone: z.string().min(10, 'Número de WhatsApp inválido.'),
   city: z.string().min(1, 'Cidade é obrigatória.'),
   unit: z.string().min(1, 'Unidade é obrigatória.'),
-  date: z.string().min(1, 'Data é obrigatória'),
+  date: z.string().min(1, 'Data é obrigatória.'),
   time: z.string().min(1, 'Horário é obrigatório.'),
   message: z.string().optional(),
 });

@@ -7,7 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock } from 'lucide-react';
 import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -21,7 +21,7 @@ import { nationalHolidays } from '@/lib/holidays';
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full md:col-span-2" size="lg">
+    <Button type="submit" disabled={pending} className="w-full md:col-span-4" size="lg">
       {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
       Agendar Agora
     </Button>
@@ -37,6 +37,7 @@ export default function QuickAppointment() {
     const [date, setDate] = useState<Date>();
     const [selectedCity, setSelectedCity] = useState<string>('');
     const [selectedUnit, setSelectedUnit] = useState<string>('');
+    const [selectedTime, setSelectedTime] = useState<string>('');
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
     
@@ -58,6 +59,7 @@ export default function QuickAppointment() {
             setDate(undefined);
             setSelectedCity('');
             setSelectedUnit('');
+            setSelectedTime('');
         } else if (state.errors) {
             // No toast for validation errors, they are displayed inline
         }
@@ -82,19 +84,18 @@ export default function QuickAppointment() {
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                      <form ref={formRef} action={dispatch} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
-                        <input type="hidden" name="time" value="qualquer" />
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
-                        <div className="space-y-2">
+                        <div className="lg:col-span-2 space-y-2">
                             <Label htmlFor="quick-name" className="flex items-center gap-2"><User size={16}/> Nome</Label>
                             <Input id="quick-name" name="name" placeholder="Seu nome completo" />
                             {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                         </div>
-                         <div className="space-y-2">
+                         <div className="lg:col-span-2 space-y-2">
                             <Label htmlFor="quick-phone" className="flex items-center gap-2"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
                             <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
                             {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                         </div>
-                        <div className="space-y-2">
+                        <div className="lg:col-span-2 space-y-2">
                             <Label htmlFor="quick-city" className="flex items-center gap-2"><MapPin size={16}/> Cidade</Label>
                              <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
                                 <SelectTrigger id="quick-city">
@@ -108,7 +109,7 @@ export default function QuickAppointment() {
                             </Select>
                             {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
                         </div>
-                         <div className="space-y-2">
+                         <div className="lg:col-span-2 space-y-2">
                             <Label htmlFor="quick-unit" className="flex items-center gap-2"><MapPin size={16}/> Unidade</Label>
                              <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
                                 <SelectTrigger id="quick-unit">
@@ -122,7 +123,7 @@ export default function QuickAppointment() {
                             </Select>
                              {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                         </div>
-                        <div className="space-y-2 md:col-span-2">
+                        <div className="lg:col-span-2 space-y-2">
                              <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
                              <Popover>
                                 <PopoverTrigger asChild>
@@ -149,6 +150,20 @@ export default function QuickAppointment() {
                                 </PopoverContent>
                             </Popover>
                             {state.errors?.date && <p className="text-xs text-destructive pt-1">{state.errors.date[0]}</p>}
+                        </div>
+                        <div className="lg:col-span-2 space-y-2">
+                           <Label htmlFor="quick-time" className="flex items-center gap-2"><Clock size={16}/> Horário de Preferência</Label>
+                           <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
+                              <SelectTrigger id="quick-time">
+                                 <SelectValue placeholder="Selecione um horário" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                 <SelectItem value="manha">Manhã</SelectItem>
+                                 <SelectItem value="tarde">Tarde</SelectItem>
+                                 <SelectItem value="qualquer">Qualquer Horário</SelectItem>
+                              </SelectContent>
+                           </Select>
+                           {state.errors?.time && <p className="text-xs text-destructive pt-1">{state.errors.time[0]}</p>}
                         </div>
                          <SubmitButton />
                     </form>
