@@ -8,6 +8,7 @@ import Services from '@/components/sections/services';
 import Team from '@/components/sections/team';
 import Testimonials from '@/components/sections/testimonials';
 import VirtualConsultation from '@/components/sections/virtual-consultation';
+import Stats from '@/components/sections/stats';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <QuickAppointment />
+        <Stats />
         <Services />
         <Team />
         <Testimonials />
