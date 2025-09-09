@@ -135,7 +135,7 @@ export default function QuickAppointment() {
                                     onSelect={setDate}
                                     initialFocus
                                     locale={ptBR}
-                                    disabled={(day) => day < new Date(new Date().setDate(new Date().getDate() - 1))}
+                                    disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1))}
                                     />
                                 </PopoverContent>
                             </Popover>
