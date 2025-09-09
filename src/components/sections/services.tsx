@@ -3,6 +3,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Image from "next/image";
+import { Button } from "../ui/button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 const services = [
   {
@@ -72,13 +75,13 @@ export default function Services() {
             align: "start",
             loop: true,
           }}
-          className="w-full max-w-6xl mx-auto"
+          className="w-full max-w-7xl mx-auto"
         >
           <CarouselContent className="-ml-4">
             {services.map((service, index) => (
-              <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3 group">
-                 <Card className="overflow-hidden h-full rounded-lg shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
-                  <div className="relative h-72 w-full">
+              <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 group">
+                 <Card className="overflow-hidden h-full rounded-lg shadow-lg group-hover:shadow-primary/20 transition-shadow duration-300 flex flex-col">
+                  <div className="relative h-64 w-full">
                     <Image
                       src={service.image}
                       alt={`Imagem do serviço ${service.title}`}
@@ -86,18 +89,23 @@ export default function Services() {
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   </div>
-                  <CardContent className="p-6 relative">
-                    <h3 className="text-2xl font-bold font-headline text-foreground mb-2">{service.title}</h3>
-                    <p className="text-muted-foreground text-sm">{service.description}</p>
+                  <CardContent className="p-6 flex flex-col flex-grow">
+                    <h3 className="text-xl font-bold font-headline text-foreground mb-3">{service.title}</h3>
+                    <p className="text-muted-foreground text-sm flex-grow mb-4">{service.description}</p>
+                    <Button variant="link" asChild className="p-0 h-auto self-start text-primary">
+                       <Link href="#agendamento-rapido">
+                            Saiba Mais <ArrowRight className="ml-2 h-4 w-4" />
+                       </Link>
+                    </Button>
                   </CardContent>
                 </Card>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden lg:flex" />
-          <CarouselNext className="hidden lg:flex" />
+          <CarouselPrevious className="hidden xl:flex" />
+          <CarouselNext className="hidden xl:flex" />
         </Carousel>
       </div>
     </section>
