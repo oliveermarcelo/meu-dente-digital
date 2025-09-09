@@ -17,7 +17,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col justify-center items-center h-full">
-         <div className="max-w-2xl mx-auto -mt-20">
+         <div className="max-w-2xl mx-auto">
            <h1 className="text-4xl font-extrabold tracking-tight font-headline text-foreground sm:text-5xl md:text-6xl">
             O sorriso que você sempre sonhou, <span className="text-primary">agora é realidade</span>.
           </h1>
