@@ -38,7 +38,7 @@ export default function Header() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-white">
-            <LogoIcon className={cn("h-16 w-auto", isScrolled ? "text-foreground" : "text-white" )}  />
+            <LogoIcon className="h-16 w-auto text-foreground" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -46,7 +46,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn("hover:text-primary transition-colors font-medium", isScrolled ? "text-foreground/80" : "text-white/80")}
+                className={cn(
+                  'hover:text-primary transition-colors font-medium',
+                  isScrolled ? 'text-foreground/80' : 'text-foreground/80'
+                )}
               >
                 {link.label}
               </Link>
@@ -60,7 +63,7 @@ export default function Header() {
             <div className="lg:hidden">
               <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className={cn("hover:text-primary hover:bg-foreground/10", isScrolled ? "text-foreground" : "text-white" )}>
+                  <Button variant="ghost" size="icon" className="text-foreground hover:text-primary hover:bg-foreground/10">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Abrir menu</span>
                   </Button>
