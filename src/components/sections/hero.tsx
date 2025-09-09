@@ -12,9 +12,10 @@ export default function Hero() {
           data-ai-hint="clinic interior"
           fill
           className="object-cover"
+          style={{
+            backgroundImage: 'linear-gradient(to top, hsl(var(--secondary)), hsl(var(--background) / 0.8), transparent), linear-gradient(hsl(var(--background) / 0.3), hsl(var(--background) / 0.3))',
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-background/80 to-transparent" />
-        <div className="absolute inset-0 bg-background/30" />
       </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl text-center mx-auto">
