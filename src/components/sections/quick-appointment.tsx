@@ -119,8 +119,6 @@ export default function QuickAppointment() {
         setSelectedUnit('');
     }
     
-    // We are not using the form's action directly, but it's good practice to have it.
-    // The actual submission is handled via the SubmitButton's onClick and the handleFormSubmit callback.
     const formAction = async (formData: FormData) => {
         // This is a dummy action. The real action is dispatched in handleFormSubmit.
     };
@@ -128,30 +126,30 @@ export default function QuickAppointment() {
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-zinc-800 text-zinc-300 p-8 rounded-xl shadow-2xl border max-w-4xl mx-auto">
-                    <h3 className="text-2xl font-bold text-center mb-1 font-headline text-white">Agende sua avaliação</h3>
-                    <p className="text-zinc-400 text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                <div className="bg-card text-card-foreground p-8 rounded-xl shadow-2xl border max-w-4xl mx-auto">
+                    <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
+                    <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                                <Label htmlFor="quick-name" className="flex items-center gap-2 text-zinc-300"><User size={16}/> Nome</Label>
-                                <Input id="quick-name" name="name" placeholder="Seu nome completo" className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500" />
+                                <Label htmlFor="quick-name" className="flex items-center gap-2"><User size={16}/> Nome</Label>
+                                <Input id="quick-name" name="name" placeholder="Seu nome completo" />
                                 {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="quick-phone" className="flex items-center gap-2 text-zinc-300"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
-                                <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500" />
+                                <Label htmlFor="quick-phone" className="flex items-center gap-2"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
+                                <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
                                 {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="quick-city" className="flex items-center gap-2 text-zinc-300"><MapPin size={16}/> Cidade</Label>
+                                <Label htmlFor="quick-city" className="flex items-center gap-2"><MapPin size={16}/> Cidade</Label>
                                 <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
-                                    <SelectTrigger id="quick-city" className="bg-zinc-900 border-zinc-700 text-white">
+                                    <SelectTrigger id="quick-city">
                                         <SelectValue placeholder="Selecione a cidade" />
                                     </SelectTrigger>
-                                    <SelectContent className="bg-zinc-900 border-zinc-700 text-white">
+                                    <SelectContent>
                                         {Object.keys(unitsData).map(city => (
                                             <SelectItem key={city} value={city}>{city}</SelectItem>
                                         ))}
@@ -160,12 +158,12 @@ export default function QuickAppointment() {
                                 {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="quick-unit" className="flex items-center gap-2 text-zinc-300"><MapPin size={16}/> Unidade</Label>
+                                <Label htmlFor="quick-unit" className="flex items-center gap-2"><MapPin size={16}/> Unidade</Label>
                                 <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
-                                    <SelectTrigger id="quick-unit" className="bg-zinc-900 border-zinc-700 text-white">
+                                    <SelectTrigger id="quick-unit">
                                         <SelectValue placeholder="Selecione a unidade" />
                                     </SelectTrigger>
-                                    <SelectContent className="bg-zinc-900 border-zinc-700 text-white">
+                                    <SelectContent>
                                         {availableUnits.map(unit => (
                                             <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
                                         ))}
@@ -174,21 +172,21 @@ export default function QuickAppointment() {
                                 {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                             </div>
                              <div className="space-y-2">
-                                 <Label className="flex items-center gap-2 text-zinc-300"><CalendarDays size={16}/> Data de Preferência</Label>
+                                 <Label className="flex items-center gap-2"><CalendarDays size={16}/> Data de Preferência</Label>
                                  <Popover>
                                     <PopoverTrigger asChild>
                                         <Button
                                         variant={"outline"}
                                         className={cn(
-                                            "w-full justify-start text-left font-normal bg-zinc-900 border-zinc-700 text-white hover:bg-zinc-800 hover:text-white",
-                                            !date && "text-zinc-500"
+                                            "w-full justify-start text-left font-normal",
+                                            !date && "text-muted-foreground"
                                         )}
                                         >
                                         <CalendarIcon className="mr-2 h-4 w-4" />
                                         {date ? format(date, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
                                         </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0 bg-zinc-900 border-zinc-700 text-white">
+                                    <PopoverContent className="w-auto p-0">
                                         <Calendar
                                         mode="single"
                                         selected={date}
@@ -196,19 +194,18 @@ export default function QuickAppointment() {
                                         initialFocus
                                         locale={ptBR}
                                         disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
-                                        className="[&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary/80 [&_button[aria-selected]]:text-primary-foreground"
                                         />
                                     </PopoverContent>
                                 </Popover>
                                 {state.errors?.date && <p className="text-xs text-destructive pt-1">{state.errors.date[0]}</p>}
                             </div>
                             <div className="space-y-2">
-                               <Label htmlFor="quick-time" className="flex items-center gap-2 text-zinc-300"><Clock size={16}/> Horário de Preferência</Label>
+                               <Label htmlFor="quick-time" className="flex items-center gap-2"><Clock size={16}/> Horário de Preferência</Label>
                                <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
-                                  <SelectTrigger id="quick-time" className="bg-zinc-900 border-zinc-700 text-white">
+                                  <SelectTrigger id="quick-time">
                                      <SelectValue placeholder="Selecione um horário" />
                                   </SelectTrigger>
-                                  <SelectContent className="bg-zinc-900 border-zinc-700 text-white">
+                                  <SelectContent>
                                      <SelectItem value="manha">Manhã</SelectItem>
                                      <SelectItem value="tarde">Tarde</SelectItem>
                                      <SelectItem value="qualquer">Qualquer Horário</SelectItem>
