@@ -122,7 +122,7 @@ export default function QuickAppointment() {
                                             <SelectItem key={unit.address} value={unit.address}>{unit.name}</SelectItem>
                                         ))}
                                     </SelectContent>
-                               _select>
+                               </Select>
                                 {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                             </div>
                              <div className="space-y-2">
