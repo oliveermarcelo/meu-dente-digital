@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import ScrollingProcedures from './scrolling-procedures';
@@ -7,7 +8,7 @@ export default function Hero() {
     <section id="inicio" className="relative h-screen flex items-center justify-center">
       {/* Background Image Div */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-top"
         style={{ backgroundImage: "url('/hero-background.jpg')" }}
         data-ai-hint="clinic interior"
       >
@@ -33,7 +34,7 @@ export default function Hero() {
             </Button>
           </div>
         </div>
-        <div className="w-full absolute bottom-32">
+        <div className="w-full absolute bottom-40">
             <ScrollingProcedures />
         </div>
       </div>
