@@ -148,7 +148,7 @@ export default function QuickAppointment() {
                                         initialFocus
                                         locale={ptBR}
                                         disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
-                                        className="[&_button]:text-white [&_button:hover]:bg-zinc-800 [&_button[aria-selected]]:!bg-primary [&_button[aria-selected]]:!text-primary-foreground"
+                                        className="[&_button]:text-white [&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary [&_button[aria-selected]]:!text-primary-foreground"
                                         />
                                     </PopoverContent>
                                 </Popover>
