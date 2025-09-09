@@ -30,7 +30,7 @@ function SubmitButton() {
   
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    if (window.grecaptcha) {
+    if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
         window.grecaptcha.ready(() => {
             window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, {action: 'submit'}).then((token: string) => {
                 if (window.onSubmit) {
@@ -38,6 +38,8 @@ function SubmitButton() {
                 }
             });
         });
+    } else {
+        console.error("reCAPTCHA not loaded or site key not configured");
     }
   }
 
@@ -80,19 +82,7 @@ export default function QuickAppointment() {
         if (formRef.current) {
             const formData = new FormData(formRef.current);
             formData.append('g-recaptcha-response', token);
-            const currentAction = formRef.current.action;
-            
-            // Temporarily change action to dispatch, then revert.
-            // This is a workaround to allow server action to be called programmatically.
-            const form = formRef.current;
-            const originalAction = form.getAttribute('action');
-            
-            // Create a new function to dispatch the action
-            const dispatchAction = () => dispatch(formData);
-
-            // Call the action
-            dispatchAction();
-
+            dispatch(formData);
         }
     }, [dispatch]);
 
@@ -206,7 +196,7 @@ export default function QuickAppointment() {
                                         initialFocus
                                         locale={ptBR}
                                         disabled={(day) => day.getDay() === 0 || day < new Date(new Date().setDate(new Date().getDate() - 1)) || isHoliday(day)}
-                                        className="[&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary/80"
+                                        className="[&_button:hover]:!bg-primary/80 [&_button[aria-selected]]:!bg-primary/80 [&_button[aria-selected]]:text-primary-foreground"
                                         />
                                     </PopoverContent>
                                 </Popover>
