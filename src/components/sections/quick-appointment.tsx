@@ -159,7 +159,7 @@ export default function QuickAppointment() {
                                <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
                                   <SelectTrigger id="quick-time" className="bg-zinc-900 border-zinc-700 text-white">
                                      <SelectValue placeholder="Selecione um horário" />
-                                  </SelectTrigger>
+                                  </Trigger>
                                   <SelectContent className="bg-zinc-900 border-zinc-700 text-white">
                                      <SelectItem value="manha">Manhã</SelectItem>
                                      <SelectItem value="tarde">Tarde</SelectItem>
