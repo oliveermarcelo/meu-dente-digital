@@ -1,7 +1,7 @@
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { scheduleAppointment } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -18,10 +18,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { unitsData } from '@/lib/units';
 import { nationalHolidays } from '@/lib/holidays';
 
+declare global {
+    interface Window {
+        onSubmit: (token: string) => void;
+    }
+}
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full" size="lg">
+     <Button 
+        type="submit" 
+        disabled={pending} 
+        className="w-full g-recaptcha" 
+        size="lg"
+        data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" 
+        data-callback='onSubmit' 
+        data-action='submit'
+    >
       {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
       Agendar Agora
     </Button>
@@ -48,6 +62,19 @@ export default function QuickAppointment() {
             holiday.getFullYear() === day.getFullYear()
         );
     }
+    
+    const handleFormSubmit = useCallback((token: string) => {
+        if (formRef.current) {
+            const formData = new FormData(formRef.current);
+            formData.append('g-recaptcha-response', token);
+            dispatch(formData);
+        }
+    }, [dispatch]);
+
+    useEffect(() => {
+        window.onSubmit = handleFormSubmit;
+    }, [handleFormSubmit]);
+
 
     useEffect(() => {
         if (state.success && state.message) {
