@@ -28,7 +28,7 @@ declare global {
     }
 }
 
-function SubmitButton({onPrev}: {onPrev: () => void}) {
+function SubmitButton() {
   const { pending } = useFormStatus();
   
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -47,21 +47,16 @@ function SubmitButton({onPrev}: {onPrev: () => void}) {
   }
 
   return (
-    <div className="flex gap-2">
-         <Button type="button" variant="outline" onClick={onPrev} disabled={pending}>
-            Voltar
-        </Button>
-        <Button 
-            type="submit" 
-            disabled={pending} 
-            className="w-full" 
-            size="lg"
-            onClick={handleClick}
-        >
-          {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
-          Agendar Agora
-        </Button>
-    </div>
+    <Button 
+        type="submit" 
+        disabled={pending} 
+        size="lg"
+        onClick={handleClick}
+        className="w-full md:w-auto"
+    >
+      {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
+      Agendar Agora
+    </Button>
   );
 }
 
@@ -71,12 +66,17 @@ export default function QuickAppointment() {
     const [state, dispatch] = useFormState(scheduleAppointment, initialState);
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
-    const [date, setDate] = useState<Date>();
+    const [step, setStep] = useState(1);
+
+    // Form fields state
+    const [name, setName] = useState('');
+    const [phone, setPhone] = useState('');
     const [selectedCity, setSelectedCity] = useState<string>('');
     const [selectedUnit, setSelectedUnit] = useState<string>('');
+    const [date, setDate] = useState<Date>();
     const [selectedTime, setSelectedTime] = useState<string>('');
     const [selectedTreatment, setSelectedTreatment] = useState<string>('');
-    const [step, setStep] = useState(1);
+
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
     
@@ -102,30 +102,22 @@ export default function QuickAppointment() {
 
 
     useEffect(() => {
-        if (state.success && state.message) {
+        if (state.success === true && state.message) {
             toast({
                 title: "Sucesso!",
                 description: state.message,
             });
             formRef.current?.reset();
+            setName('');
+            setPhone('');
             setDate(undefined);
             setSelectedCity('');
             setSelectedUnit('');
             setSelectedTime('');
             setSelectedTreatment('');
             setStep(1);
-        } else if (state.errors) {
-            // Find the first field with an error and go to that step
-            if (state.errors.name || state.errors.phone) {
-                setStep(1);
-            } else if (state.errors.city || state.errors.unit) {
-                setStep(2);
-            } else if (state.errors.date || state.errors.time || state.errors.treatment) {
-                setStep(3);
-            }
-        }
-        else if (!state.success && state.message) {
-            toast({
+        } else if (state.success === false && state.message) {
+             toast({
                 variant: "destructive",
                 title: "Erro no Agendamento",
                 description: state.message,
@@ -142,7 +134,29 @@ export default function QuickAppointment() {
         // This is a dummy action. The real action is dispatched in handleFormSubmit.
     };
 
-    const nextStep = () => setStep((s) => s + 1);
+    const nextStep = () => {
+        let isValid = true;
+        if (step === 1) {
+            if (!name || !phone) {
+                isValid = false;
+            }
+        } else if (step === 2) {
+             if (!selectedCity || !selectedUnit) {
+                isValid = false;
+            }
+        }
+        
+        if (isValid) {
+            setStep((s) => s + 1)
+        } else {
+             toast({
+                variant: "destructive",
+                title: "Campos obrigatórios",
+                description: "Por favor, preencha todos os campos para continuar.",
+            });
+        }
+    };
+
     const prevStep = () => setStep((s) => s - 1);
 
     return (
@@ -150,7 +164,7 @@ export default function QuickAppointment() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-5xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
-                    <p className="text-muted-foreground text-center mb-6">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                    <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
@@ -161,12 +175,12 @@ export default function QuickAppointment() {
                                 <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
-                                      <Input id="quick-name" name="name" placeholder="Seu nome completo" />
+                                      <Input id="quick-name" name="name" placeholder="Seu nome completo" value={name} onChange={(e) => setName(e.target.value)} />
                                       {state.errors?.name && <p className="text-xs text-destructive pt-1">{state.errors.name[0]}</p>}
                                   </div>
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
-                                      <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
+                                      <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
                                       {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                                   </div>
                                    <Button type="button" onClick={nextStep} size="lg" className="w-full md:w-auto">
@@ -287,7 +301,7 @@ export default function QuickAppointment() {
                                      <Button type="button" variant="outline" onClick={prevStep}>
                                             Voltar
                                      </Button>
-                                     <SubmitButton onPrev={prevStep} />
+                                     <SubmitButton />
                                  </div>
                             </div>
                         )}
@@ -297,5 +311,3 @@ export default function QuickAppointment() {
         </section>
     )
 }
-
-    
