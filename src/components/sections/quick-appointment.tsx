@@ -1,18 +1,17 @@
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { scheduleAppointment } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader, User, CalendarDays, MapPin, Clock, ArrowRight } from 'lucide-react';
 import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 import { ToothIcon } from '@/components/icons/tooth-icon';
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
@@ -29,7 +28,7 @@ declare global {
     }
 }
 
-function SubmitButton() {
+function SubmitButton({onPrev}: {onPrev: () => void}) {
   const { pending } = useFormStatus();
   
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -48,16 +47,21 @@ function SubmitButton() {
   }
 
   return (
-     <Button 
-        type="submit" 
-        disabled={pending} 
-        className="w-full" 
-        size="lg"
-        onClick={handleClick}
-    >
-      {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
-      Agendar Agora
-    </Button>
+    <div className="flex gap-2">
+         <Button type="button" variant="outline" onClick={onPrev} disabled={pending}>
+            Voltar
+        </Button>
+        <Button 
+            type="submit" 
+            disabled={pending} 
+            className="w-full" 
+            size="lg"
+            onClick={handleClick}
+        >
+          {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
+          Agendar Agora
+        </Button>
+    </div>
   );
 }
 
@@ -141,29 +145,20 @@ export default function QuickAppointment() {
     const nextStep = () => setStep((s) => s + 1);
     const prevStep = () => setStep((s) => s - 1);
 
-    const progressValue = useMemo(() => {
-        return (step / 3) * 100;
-    }, [step]);
-
-
     return (
         <section id="agendamento-rapido" className="relative -mt-24 z-20 pb-0">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-3xl mx-auto">
+                <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-4xl mx-auto">
                     <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground text-center mb-6">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
-                    <div className="mb-8 space-y-2">
-                        <Progress value={progressValue} className="h-2" />
-                        <p className="text-xs text-muted-foreground text-center">Etapa {step} de 3</p>
-                    </div>
-
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
-                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <Label className="text-sm font-medium text-center block">Etapa 1 de 3: Seus Contatos</Label>
+                                <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
                                       <Input id="quick-name" name="name" placeholder="Seu nome completo" />
@@ -174,14 +169,18 @@ export default function QuickAppointment() {
                                       <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" />
                                       {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                                   </div>
+                                   <Button type="button" onClick={nextStep} size="lg">
+                                        Próximo <ArrowRight className="ml-2 h-4 w-4"/>
+                                    </Button>
                                 </div>
                             </div>
                         )}
 
                         {step === 2 && (
-                            <div className="space-y-4 animate-in fade-in">
-                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                  <div className="space-y-2">
+                             <div className="space-y-4 animate-in fade-in">
+                                <Label className="text-sm font-medium text-center block">Etapa 2 de 3: Onde nos encontrar</Label>
+                                <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
+                                    <div className="space-y-2">
                                         <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
                                         <Select name="city" value={selectedCity} onValueChange={handleCityChange}>
                                             <SelectTrigger id="quick-city">
@@ -195,7 +194,6 @@ export default function QuickAppointment() {
                                         </Select>
                                         {state.errors?.city && <p className="text-xs text-destructive pt-1">{state.errors.city[0]}</p>}
                                     </div>
-                                    
                                     <div className="space-y-2">
                                         <Label htmlFor="quick-unit" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Unidade</Label>
                                         <Select name="unit" value={selectedUnit} onValueChange={setSelectedUnit} disabled={!selectedCity}>
@@ -210,12 +208,21 @@ export default function QuickAppointment() {
                                         </Select>
                                         {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                                     </div>
+                                     <div className="flex gap-2">
+                                        <Button type="button" variant="outline" onClick={prevStep}>
+                                            Voltar
+                                        </Button>
+                                        <Button type="button" onClick={nextStep}>
+                                            Próximo
+                                        </Button>
+                                     </div>
                                 </div>
                             </div>
                         )}
 
                         {step === 3 && (
-                            <div className="space-y-4 animate-in fade-in">
+                             <div className="space-y-4 animate-in fade-in">
+                                <Label className="text-sm font-medium text-center block">Etapa 3 de 3: Detalhes do Agendamento</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                      <div className="space-y-2">
                                         <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
@@ -276,26 +283,11 @@ export default function QuickAppointment() {
                                     </Select>
                                     {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
                                 </div>
+                                 <div className="flex justify-end pt-4">
+                                     <SubmitButton onPrev={prevStep} />
+                                 </div>
                             </div>
                         )}
-                        
-                        <div className={cn("flex pt-4", step > 1 ? "justify-between" : "justify-end")}>
-                            {step > 1 && (
-                                <Button type="button" variant="outline" onClick={prevStep}>
-                                    <ArrowLeft className="mr-2 h-4 w-4"/>
-                                    Voltar
-                                </Button>
-                            )}
-
-                            {step < 3 ? (
-                               <Button type="button" onClick={nextStep}>
-                                    Próximo
-                                    <ArrowRight className="ml-2 h-4 w-4"/>
-                                </Button>
-                            ) : (
-                                <SubmitButton />
-                            )}
-                        </div>
                     </form>
                 </div>
             </div>
