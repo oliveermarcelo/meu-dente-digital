@@ -7,7 +7,7 @@ export default function Hero() {
     <section id="inicio" className="relative h-screen flex items-center bg-background">
       <div className="absolute inset-0">
         <Image
-          src="https://picsum.photos/1920/1080"
+          src="/hero-background.jpg"
           alt="Paciente sorrindo"
           data-ai-hint="clinic interior"
           fill
