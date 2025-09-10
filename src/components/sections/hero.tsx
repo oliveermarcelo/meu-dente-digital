@@ -38,11 +38,10 @@ export default function Hero() {
           <div className="hidden md:flex justify-center">
             <div className="relative w-full max-w-md aspect-square">
                 <Image 
-                    src="https://picsum.photos/500/500"
+                    src="/aimagem-hero.png"
                     alt="Mulher sorrindo"
                     width={500}
                     height={500}
-                    data-ai-hint="woman smiling"
                     className="rounded-xl shadow-2xl object-cover"
                 />
             </div>
