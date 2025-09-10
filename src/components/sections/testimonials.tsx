@@ -42,7 +42,7 @@ export default function Testimonials() {
     <section id="depoimentos" className="py-20 lg:py-32 bg-secondary relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-16">
             <div>
                  <div className="text-center lg:text-left mb-12">
                     <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
