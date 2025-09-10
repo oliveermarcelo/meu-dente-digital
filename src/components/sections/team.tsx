@@ -11,7 +11,7 @@ const teamMembers = [
   {
     name: "Dr. Carlos Oliveira",
     role: "Implantodontista",
-    image: "https://picsum.photos/401/401",
+    image: "/dr-carlos.jpg",
     hint: "professional man"
   },
   {
@@ -30,7 +30,7 @@ const teamMembers = [
 
 export default function Team() {
   return (
-    <section id="equipe" className="py-16 lg:py-24 bg-secondary">
+    <section id="equipe" className="py-12 lg:py-16 bg-card">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
