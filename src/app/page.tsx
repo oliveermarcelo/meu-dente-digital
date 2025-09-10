@@ -25,8 +25,8 @@ export default function Home() {
         </div>
         <Stats />
         <Services />
-        <Team />
         <Testimonials />
+        <Team />
         <VirtualConsultation />
         <Faq />
       </main>
