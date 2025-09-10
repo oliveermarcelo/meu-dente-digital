@@ -23,35 +23,18 @@ import { services } from './services';
 
 declare global {
     interface Window {
-        onSubmit: (token: string) => void;
         grecaptcha: any;
     }
 }
 
 function SubmitButton() {
   const { pending } = useFormStatus();
-  
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
-        window.grecaptcha.ready(() => {
-            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, {action: 'submit'}).then((token: string) => {
-                if (window.onSubmit) {
-                    window.onSubmit(token);
-                }
-            });
-        });
-    } else {
-        console.error("reCAPTCHA not loaded or site key not configured");
-    }
-  }
 
   return (
     <Button 
         type="submit" 
         disabled={pending} 
         size="lg"
-        onClick={handleClick}
         className="w-full md:w-auto"
     >
       {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
@@ -109,17 +92,23 @@ export default function QuickAppointment() {
         }
     };
 
-    const handleFormSubmit = useCallback((token: string) => {
-        if (formRef.current) {
-            const formData = new FormData(formRef.current);
-            formData.append('g-recaptcha-response', token);
-            dispatch(formData);
+    const handleFormSubmit = (formData: FormData) => {
+        if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+            window.grecaptcha.ready(() => {
+                window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
+                    formData.append('g-recaptcha-response', token);
+                    dispatch(formData);
+                });
+            });
+        } else {
+            console.error("reCAPTCHA not loaded or site key not configured");
+            toast({
+                variant: "destructive",
+                title: "Erro de Configuração",
+                description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
+            });
         }
-    }, [dispatch]);
-
-    useEffect(() => {
-        window.onSubmit = handleFormSubmit;
-    }, [handleFormSubmit]);
+    };
 
 
     useEffect(() => {
@@ -150,10 +139,6 @@ export default function QuickAppointment() {
         setSelectedCity(city);
         setSelectedUnit('');
     }
-    
-    const formAction = async (formData: FormData) => {
-        // This is a dummy action. The real action is dispatched in handleFormSubmit.
-    };
 
     const nextStep = () => {
         let isValid = true;
@@ -191,7 +176,7 @@ export default function QuickAppointment() {
                     <h3 className="text-2xl font-bold mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
-                     <form ref={formRef} action={formAction} className="space-y-6">
+                     <form ref={formRef} action={handleFormSubmit} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         
                         {step === 1 && (
@@ -336,3 +321,5 @@ export default function QuickAppointment() {
         </section>
     )
 }
+
+    
