@@ -37,7 +37,7 @@ export default function Faq() {
     <section className="py-20 lg:py-32 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="mb-12 lg:mb-0">
+            <div className="mb-12 lg:mb-0 lg:order-last">
                 <div className="relative w-full aspect-square max-w-md mx-auto">
                     <Image 
                         src="/image-faq.jpg"
