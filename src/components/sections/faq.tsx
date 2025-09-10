@@ -1,10 +1,12 @@
-
+import Image from 'next/image';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from '../ui/button';
+import Link from 'next/link';
 
 const faqItems = [
   {
@@ -20,7 +22,7 @@ const faqItems = [
     answer: "Aceitamos pagamentos em dinheiro, cartões de crédito (Visa, MasterCard, Elo), cartões de débito e PIX. Oferecemos também opções de parcelamento para tratamentos mais longos.",
   },
   {
-    question: "É necessário agendar uma consulta ou posso ser atendido por ordem de chegada?",
+    question: "É necessário agendar ou posso ser atendido por ordem de chegada?",
     answer: "Para garantir o melhor atendimento e evitar longas esperas, trabalhamos exclusivamente com agendamento. Você pode agendar sua consulta facilmente através do nosso site, telefone ou WhatsApp.",
   },
   {
@@ -33,27 +35,47 @@ export default function Faq() {
   return (
     <section className="py-20 lg:py-32 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
-            Perguntas Frequentes
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Encontre respostas para as dúvidas mais comuns sobre nossos serviços e funcionamento.
-          </p>
-        </div>
-        <div className="max-w-3xl mx-auto">
-           <Accordion type="single" collapsible className="w-full">
-            {faqItems.map((item, index) => (
-              <AccordionItem value={`item-${index}`} key={index}>
-                <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <div className="grid lg:grid-cols-2 lg:gap-16 items-center">
+            <div className="mb-12 lg:mb-0">
+                <div className="relative w-full aspect-square max-w-md mx-auto">
+                    <Image 
+                        src="https://picsum.photos/800/800"
+                        alt="Dentista sorrindo"
+                        fill
+                        className="object-cover rounded-xl"
+                        data-ai-hint="professional dentist"
+                    />
+                </div>
+            </div>
+            <div>
+                <div className="text-left mb-8">
+                <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
+                    Tem alguma dúvida?
+                </h2>
+                <p className="mt-4 text-lg text-muted-foreground">
+                    Encontre respostas para as perguntas mais comuns sobre nossos serviços e funcionamento. Se sua dúvida não estiver aqui, entre em contato!
+                </p>
+                </div>
+                <div className="max-w-3xl mx-auto">
+                <Accordion type="single" collapsible className="w-full space-y-2">
+                    {faqItems.map((item, index) => (
+                    <AccordionItem value={`item-${index}`} key={index} className='bg-card border rounded-lg px-6'>
+                        <AccordionTrigger className="text-left font-semibold text-base hover:no-underline py-5">
+                        {item.question}
+                        </AccordionTrigger>
+                        <AccordionContent className="text-muted-foreground text-sm pt-0 pb-5">
+                        {item.answer}
+                        </AccordionContent>
+                    </AccordionItem>
+                    ))}
+                </Accordion>
+                </div>
+                 <div className="mt-8 text-left">
+                    <Button asChild size="lg">
+                        <Link href="#contato">Fale Conosco</Link>
+                    </Button>
+                </div>
+            </div>
         </div>
       </div>
     </section>
