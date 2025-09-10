@@ -27,12 +27,13 @@ declare global {
     }
 }
 
-function SubmitButton() {
+function SubmitButton({ onClick }: { onClick: (e: React.MouseEvent<HTMLButtonElement>) => void }) {
   const { pending } = useFormStatus();
 
   return (
     <Button 
-        type="submit" 
+        type="button" 
+        onClick={onClick}
         disabled={pending} 
         size="lg"
         className="w-full md:w-auto"
@@ -59,6 +60,7 @@ export default function QuickAppointment() {
     const [date, setDate] = useState<Date>();
     const [selectedTime, setSelectedTime] = useState<string>('');
     const [selectedTreatment, setSelectedTreatment] = useState<string>('');
+    const recaptchaTokenRef = useRef<HTMLInputElement>(null);
 
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
@@ -91,13 +93,16 @@ export default function QuickAppointment() {
             setPhone(formattedValue);
         }
     };
-
-    const handleFormSubmit = (formData: FormData) => {
+    
+    const handleRecaptchaAndSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
         if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
             window.grecaptcha.ready(() => {
                 window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
-                    formData.append('g-recaptcha-response', token);
-                    dispatch(formData);
+                    if (recaptchaTokenRef.current) {
+                        recaptchaTokenRef.current.value = token;
+                    }
+                    formRef.current?.requestSubmit();
                 });
             });
         } else {
@@ -176,8 +181,9 @@ export default function QuickAppointment() {
                     <h3 className="text-2xl font-bold mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
-                     <form ref={formRef} action={handleFormSubmit} className="space-y-6">
+                     <form ref={formRef} action={dispatch} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
+                        <input type="hidden" name="g-recaptcha-response" ref={recaptchaTokenRef} />
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
@@ -311,7 +317,7 @@ export default function QuickAppointment() {
                                      <Button type="button" variant="outline" onClick={prevStep}>
                                             Voltar
                                      </Button>
-                                     <SubmitButton />
+                                     <SubmitButton onClick={handleRecaptchaAndSubmit} />
                                  </div>
                             </div>
                         )}
@@ -321,5 +327,3 @@ export default function QuickAppointment() {
         </section>
     )
 }
-
-    
