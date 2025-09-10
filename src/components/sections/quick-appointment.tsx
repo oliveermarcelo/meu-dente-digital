@@ -144,6 +144,10 @@ export default function QuickAppointment() {
              if (!selectedCity || !selectedUnit) {
                 isValid = false;
             }
+        } else if (step === 3) {
+            if (!date || !selectedTime || !selectedTreatment) {
+                isValid = false;
+            }
         }
         
         if (isValid) {
@@ -171,7 +175,7 @@ export default function QuickAppointment() {
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Etapa 1 de 3: Seus Contatos</Label>
+                                <Label className="text-sm font-medium text-center block">Seus Contatos</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
@@ -192,7 +196,7 @@ export default function QuickAppointment() {
 
                         {step === 2 && (
                              <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Etapa 2 de 3: Onde nos encontrar</Label>
+                                <Label className="text-sm font-medium text-center block">Onde nos encontrar</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
@@ -223,7 +227,7 @@ export default function QuickAppointment() {
                                         {state.errors?.unit && <p className="text-xs text-destructive pt-1">{state.errors.unit[0]}</p>}
                                     </div>
                                 </div>
-                                <div className="flex justify-end gap-2">
+                                <div className="flex justify-between gap-2">
                                     <Button type="button" variant="outline" onClick={prevStep}>
                                         Voltar
                                     </Button>
@@ -236,7 +240,7 @@ export default function QuickAppointment() {
 
                         {step === 3 && (
                              <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Etapa 3 de 3: Detalhes do Agendamento</Label>
+                                <Label className="text-sm font-medium text-center block">Detalhes do Agendamento</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                      <div className="space-y-2">
                                         <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
@@ -297,7 +301,7 @@ export default function QuickAppointment() {
                                     </Select>
                                     {state.errors?.treatment && <p className="text-xs text-destructive pt-1">{state.errors.treatment[0]}</p>}
                                 </div>
-                                 <div className="flex justify-end pt-4 gap-2">
+                                 <div className="flex justify-between pt-4 gap-2">
                                      <Button type="button" variant="outline" onClick={prevStep}>
                                             Voltar
                                      </Button>
