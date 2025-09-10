@@ -33,6 +33,8 @@ const faqItems = [
 ];
 
 export default function Faq() {
+  const whatsappUrl = `https://api.whatsapp.com/send?phone=5575982441309&text=${encodeURIComponent("Olá! Vim pelo site e tenho uma dúvida.")}`;
+
   return (
     <section className="py-20 lg:py-32 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,7 +43,7 @@ export default function Faq() {
                 <div className="relative w-full aspect-square max-w-md mx-auto">
                     <Image 
                         src="/image-faq.jpg"
-                        alt="Dentista ajustando a luz para um paciente"
+                        alt="Mulher sorrindo satisfeita com o atendimento da clínica"
                         fill
                         className="object-cover rounded-xl shadow-xl"
                     />
@@ -72,7 +74,7 @@ export default function Faq() {
                 </div>
                  <div className="mt-8 text-left">
                     <Button asChild size="lg">
-                        <Link href="#contato">Fale Conosco</Link>
+                        <Link href={whatsappUrl} target="_blank">Fale Conosco</Link>
                     </Button>
                 </div>
             </div>
