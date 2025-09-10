@@ -41,7 +41,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="hidden md:flex justify-center">
-            <div className="relative">
+            <div className="relative -ml-16">
                 <Image 
                     src="/image-hero.png"
                     alt="Mulher sorrindo"
