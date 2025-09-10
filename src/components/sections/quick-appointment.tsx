@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState, useTransition, useRef } from 'react';
-import { scheduleAppointment, AppointmentState } from '@/app/actions';
+import { useState, useTransition } from 'react';
+import { scheduleAppointment, AppointmentState, AppointmentData } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -89,7 +89,7 @@ export default function QuickAppointment() {
             window.grecaptcha.ready(() => {
                 window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then(async (token: string) => {
                     
-                    const formData = {
+                    const formData: AppointmentData = {
                         name,
                         phone,
                         city: selectedCity,
@@ -178,7 +178,7 @@ export default function QuickAppointment() {
                     <h3 className="text-2xl font-bold mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
-                     <form className="space-y-6">
+                     <div className="space-y-6">
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
@@ -325,11 +325,9 @@ export default function QuickAppointment() {
                                  </div>
                             </div>
                         )}
-                    </form>
+                    </div>
                 </div>
             </div>
         </section>
     )
 }
-
-    

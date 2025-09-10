@@ -91,12 +91,6 @@ async function verifyRecaptcha(token: string) {
 
 
 export async function scheduleAppointment(formData: AppointmentData): Promise<AppointmentState> {
-
-  const isRecaptchaValid = await verifyRecaptcha(formData.recaptchaToken);
-    if (!isRecaptchaValid) {
-        return { success: false, message: 'Verificação reCAPTCHA inválida.' };
-    }
-
   const validatedFields = appointmentSchema.safeParse(formData);
 
   if (!validatedFields.success) {
@@ -107,6 +101,11 @@ export async function scheduleAppointment(formData: AppointmentData): Promise<Ap
     };
   }
   
+  const isRecaptchaValid = await verifyRecaptcha(validatedFields.data.recaptchaToken);
+    if (!isRecaptchaValid) {
+        return { success: false, message: 'Verificação reCAPTCHA inválida.' };
+    }
+
   const webhookUrl = process.env.N8N_WHATSAPP_WEBHOOK_URL;
 
   if (!webhookUrl) {
