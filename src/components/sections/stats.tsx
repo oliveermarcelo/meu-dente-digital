@@ -35,20 +35,21 @@ const stats = [
 
 export default function Stats() {
     return (
-        <section className="bg-secondary/50 py-16">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="bg-foreground py-16 relative overflow-hidden">
+            <div className="bg-pattern-overlay opacity-5"></div>
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 sm:gap-x-2 text-center">
                     {stats.map((stat) => (
                         <div key={stat.label} className="flex flex-col items-center">
                             {stat.icon}
-                            <p className="text-3xl sm:text-4xl font-extrabold text-foreground mt-3">
+                            <p className="text-3xl sm:text-4xl font-extrabold text-background mt-3">
                                 <AnimatedCounter 
                                     end={stat.value} 
                                     prefix={stat.prefix} 
                                     suffix={stat.suffix} 
                                 />
                             </p>
-                            <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+                            <p className="mt-1 text-sm text-background/80">{stat.label}</p>
                         </div>
                     ))}
                 </div>
