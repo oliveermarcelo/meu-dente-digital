@@ -1,7 +1,6 @@
 'use server';
 
 import { virtualDentalConsultation } from '@/ai/flows/virtual-dental-consultation';
-import { answerQuestion } from '@/ai/flows/ai-powered-faq';
 import { z } from 'zod';
 
 const consultationSchema = z.object({
@@ -38,37 +37,6 @@ export async function getVirtualConsultation(
   } catch (error) {
     console.error(error);
     return { error: 'Ocorreu um erro ao processar sua consulta. Tente novamente.' };
-  }
-}
-
-const faqSchema = z.object({
-  question: z.string().min(3, 'Sua pergunta é muito curta.'),
-});
-
-type FaqState = {
-    data?: { answer: string; } | null;
-    error?: string | null;
-    errors?: { question?: string[] } | null;
-};
-
-
-export async function getFaqAnswer(prevState: FaqState, formData: FormData) : Promise<FaqState> {
-  const validatedFields = faqSchema.safeParse({
-    question: formData.get('question'),
-  });
-
-  if (!validatedFields.success) {
-    return {
-      errors: validatedFields.error.flatten().fieldErrors,
-    };
-  }
-
-  try {
-    const result = await answerQuestion({ question: validatedFields.data.question });
-    return { data: result };
-  } catch (error) {
-    console.error(error);
-    return { error: 'Não foi possível encontrar uma resposta. Tente reformular sua pergunta.' };
   }
 }
 
