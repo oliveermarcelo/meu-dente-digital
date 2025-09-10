@@ -77,7 +77,7 @@ export default function Services() {
               <CarouselItem key={index} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 group">
                  <Card className="h-full rounded-lg shadow-sm hover:border-primary transition-colors duration-300 flex flex-col text-center bg-card border">
                    <CardContent className="p-8 flex flex-col flex-grow items-center justify-start">
-                    <div className="mb-6 bg-primary/10 text-primary w-16 h-16 rounded-full flex items-center justify-center">
+                    <div className="mb-6 bg-accent text-primary w-16 h-16 rounded-full flex items-center justify-center">
                       {React.cloneElement(service.icon, { className: "w-8 h-8", strokeWidth: 1.5 })}
                     </div>
                     <h3 className="text-xl font-bold font-headline text-foreground mb-3">{service.title}</h3>
