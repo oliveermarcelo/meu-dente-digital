@@ -17,7 +17,7 @@ const teamMembers = [
   {
     name: "Dr. Sofia Martins",
     role: "Endodontista",
-    image: "https://picsum.photos/402/402",
+    image: "/dra-sofia.jpg",
     hint: "professional woman smiling"
   },
   {
