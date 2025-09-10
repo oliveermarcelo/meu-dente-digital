@@ -42,7 +42,7 @@ export async function getVirtualConsultation(
 
 const appointmentSchema = z.object({
   name: z.string().min(2, 'Nome é obrigatório.'),
-  phone: z.string().min(10, 'Número de WhatsApp inválido.'),
+  phone: z.string().regex(/^\(\d{2}\) \d{4,5}-\d{4}$/, 'Número de WhatsApp inválido.'),
   city: z.string().min(1, 'Cidade é obrigatória.'),
   unit: z.string().min(1, 'Unidade é obrigatória.'),
   date: z.string().min(1, 'Data é obrigatória.'),

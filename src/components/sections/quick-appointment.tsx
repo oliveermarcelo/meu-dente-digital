@@ -88,6 +88,27 @@ export default function QuickAppointment() {
         );
     }
     
+    const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const rawValue = e.target.value.replace(/\D/g, '');
+        let formattedValue = rawValue;
+
+        if (rawValue.length > 0) {
+            formattedValue = `(${rawValue.substring(0, 2)}`;
+        }
+        if (rawValue.length > 2) {
+            const isMobile = rawValue.length > 10;
+            if (isMobile) {
+                formattedValue = `(${rawValue.substring(0, 2)}) ${rawValue.substring(2, 7)}-${rawValue.substring(7, 11)}`;
+            } else {
+                 formattedValue = `(${rawValue.substring(0, 2)}) ${rawValue.substring(2, 6)}-${rawValue.substring(6, 10)}`;
+            }
+        }
+        
+        if (rawValue.length <= 11) {
+            setPhone(formattedValue);
+        }
+    };
+
     const handleFormSubmit = useCallback((token: string) => {
         if (formRef.current) {
             const formData = new FormData(formRef.current);
@@ -184,7 +205,7 @@ export default function QuickAppointment() {
                                   </div>
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-phone" className="flex items-center gap-2 text-sm font-medium"><WhatsappIcon className="w-4 h-4"/> WhatsApp</Label>
-                                      <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                                      <Input id="quick-phone" name="phone" placeholder="(XX) XXXXX-XXXX" value={phone} onChange={handlePhoneChange} maxLength={15} />
                                       {state.errors?.phone && <p className="text-xs text-destructive pt-1">{state.errors.phone[0]}</p>}
                                   </div>
                                    <Button type="button" onClick={nextStep} size="lg" className="w-full md:w-auto">
