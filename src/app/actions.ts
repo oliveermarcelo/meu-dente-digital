@@ -48,9 +48,12 @@ const appointmentSchema = z.object({
   date: z.string().min(1, 'Data é obrigatória.'),
   time: z.string().min(1, 'Horário é obrigatório.'),
   treatment: z.string().min(1, 'Selecione um tratamento.'),
+  recaptchaToken: z.string().min(1, 'Verificação reCAPTCHA falhou.')
 });
 
-type AppointmentState = {
+export type AppointmentData = z.infer<typeof appointmentSchema>;
+
+export type AppointmentState = {
     success: boolean;
     message?: string | null;
     errors?: {
@@ -86,28 +89,14 @@ async function verifyRecaptcha(token: string) {
 }
 
 
-export async function scheduleAppointment(prevState: AppointmentState, formData: FormData): Promise<AppointmentState> {
+export async function scheduleAppointment(formData: AppointmentData): Promise<AppointmentState> {
 
-  const recaptchaToken = formData.get('g-recaptcha-response') as string;
-    if (!recaptchaToken) {
-        return { success: false, message: 'Verificação reCAPTCHA falhou. Tente novamente.' };
-    }
-
-    const isRecaptchaValid = await verifyRecaptcha(recaptchaToken);
+  const isRecaptchaValid = await verifyRecaptcha(formData.recaptchaToken);
     if (!isRecaptchaValid) {
         return { success: false, message: 'Verificação reCAPTCHA inválida.' };
     }
 
-
-  const validatedFields = appointmentSchema.safeParse({
-    name: formData.get('name'),
-    phone: formData.get('phone'),
-    city: formData.get('city'),
-    unit: formData.get('unit'),
-    date: formData.get('date'),
-    time: formData.get('time'),
-    treatment: formData.get('treatment'),
-  });
+  const validatedFields = appointmentSchema.safeParse(formData);
 
   if (!validatedFields.success) {
     return {
@@ -125,12 +114,13 @@ export async function scheduleAppointment(prevState: AppointmentState, formData:
   }
 
   try {
+     const { recaptchaToken, ...dataToSend } = validatedFields.data;
     const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify(validatedFields.data),
+        body: JSON.stringify(dataToSend),
     });
 
     if (!response.ok) {

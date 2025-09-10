@@ -1,8 +1,8 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { scheduleAppointment } from '@/app/actions';
+import { useFormStatus } from 'react-dom';
+import { useEffect, useState, useCallback, useTransition } from 'react';
+import { scheduleAppointment, AppointmentState } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,13 +27,13 @@ declare global {
     }
 }
 
-function SubmitButton({ onClick }: { onClick: (e: React.MouseEvent<HTMLButtonElement>) => void }) {
+function SubmitButton() {
+  const [isPending, startTransition] = useTransition();
   const { pending } = useFormStatus();
 
   return (
     <Button 
-        type="button" 
-        onClick={onClick}
+        type="submit" 
         disabled={pending} 
         size="lg"
         className="w-full md:w-auto"
@@ -46,11 +46,9 @@ function SubmitButton({ onClick }: { onClick: (e: React.MouseEvent<HTMLButtonEle
 
 
 export default function QuickAppointment() {
-    const initialState = { success: false, message: null, errors: null };
-    const [state, dispatch] = useFormState(scheduleAppointment, initialState);
     const { toast } = useToast();
-    const formRef = useRef<HTMLFormElement>(null);
     const [step, setStep] = useState(1);
+    const [state, setState] = useState<AppointmentState>({ success: false });
 
     // Form fields state
     const [name, setName] = useState('');
@@ -92,9 +90,10 @@ export default function QuickAppointment() {
             setPhone(formattedValue);
         }
     };
-    
-    const handleRecaptchaAndSubmit = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
         if (!window.grecaptcha || !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
             console.error("reCAPTCHA not loaded or site key not configured");
             toast({
@@ -106,46 +105,44 @@ export default function QuickAppointment() {
         }
 
         window.grecaptcha.ready(() => {
-            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
-                const formData = new FormData();
-                formData.append('name', name);
-                formData.append('phone', phone);
-                formData.append('city', selectedCity);
-                formData.append('unit', selectedUnit);
-                formData.append('date', date ? format(date, 'yyyy-MM-dd') : '');
-                formData.append('time', selectedTime);
-                formData.append('treatment', selectedTreatment);
-                formData.append('g-recaptcha-response', token);
-                
-                dispatch(formData);
+            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then(async (token: string) => {
+                const formData = {
+                    name,
+                    phone,
+                    city: selectedCity,
+                    unit: selectedUnit,
+                    date: date ? format(date, 'yyyy-MM-dd') : '',
+                    time: selectedTime,
+                    treatment: selectedTreatment,
+                    recaptchaToken: token
+                };
+
+                const result = await scheduleAppointment(formData);
+                setState(result);
+
+                if (result.success) {
+                    toast({
+                        title: "Sucesso!",
+                        description: result.message,
+                    });
+                    setName('');
+                    setPhone('');
+                    setDate(undefined);
+                    setSelectedCity('');
+                    setSelectedUnit('');
+                    setSelectedTime('');
+                    setSelectedTreatment('');
+                    setStep(1);
+                } else {
+                    toast({
+                        variant: "destructive",
+                        title: "Erro no Agendamento",
+                        description: result.message || "Por favor, corrija os erros e tente novamente.",
+                    });
+                }
             });
         });
-    }, [name, phone, selectedCity, selectedUnit, date, selectedTime, selectedTreatment, dispatch, toast]);
-
-
-    useEffect(() => {
-        if (state.success === true && state.message) {
-            toast({
-                title: "Sucesso!",
-                description: state.message,
-            });
-            formRef.current?.reset();
-            setName('');
-            setPhone('');
-            setDate(undefined);
-            setSelectedCity('');
-            setSelectedUnit('');
-            setSelectedTime('');
-            setSelectedTreatment('');
-            setStep(1);
-        } else if (state.success === false && state.message) {
-             toast({
-                variant: "destructive",
-                title: "Erro no Agendamento",
-                description: state.message,
-            });
-        }
-    }, [state, toast]);
+    };
     
     const handleCityChange = (city: string) => {
         setSelectedCity(city);
@@ -154,27 +151,36 @@ export default function QuickAppointment() {
 
     const nextStep = () => {
         let isValid = true;
+        let errors: any = {};
         if (step === 1) {
-            if (!name || !phone) {
+            if (!name) { 
                 isValid = false;
+                errors.name = ["Nome é obrigatório."];
+            }
+            if (!phone.match(/^\(\d{2}\) \d{4,5}-\d{4}$/)) {
+                 isValid = false;
+                errors.phone = ["Número de WhatsApp inválido."];
             }
         } else if (step === 2) {
-             if (!selectedCity || !selectedUnit) {
+             if (!selectedCity) {
                 isValid = false;
-            }
-        } else if (step === 3) {
-            if (!date || !selectedTime || !selectedTreatment) {
+                errors.city = ["Cidade é obrigatória."];
+             }
+             if (!selectedUnit) {
                 isValid = false;
-            }
+                errors.unit = ["Unidade é obrigatória."];
+             }
         }
         
         if (isValid) {
+            setState({ success: false, errors: null }); // Clear previous errors
             setStep((s) => s + 1)
         } else {
+            setState({ success: false, errors });
              toast({
                 variant: "destructive",
                 title: "Campos obrigatórios",
-                description: "Por favor, preencha todos os campos para continuar.",
+                description: "Por favor, preencha os campos corretamente para continuar.",
             });
         }
     };
@@ -188,8 +194,7 @@ export default function QuickAppointment() {
                     <h3 className="text-2xl font-bold mb-1 font-headline text-foreground">Agende sua avaliação</h3>
                     <p className="text-muted-foreground mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
-                     <form ref={formRef} action={dispatch} className="space-y-6">
-                        <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
+                     <form onSubmit={handleSubmit} className="space-y-6">
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
@@ -323,7 +328,7 @@ export default function QuickAppointment() {
                                      <Button type="button" variant="outline" onClick={prevStep}>
                                             Voltar
                                      </Button>
-                                     <SubmitButton onClick={handleRecaptchaAndSubmit} />
+                                     <SubmitButton />
                                  </div>
                             </div>
                         )}
@@ -333,5 +338,3 @@ export default function QuickAppointment() {
         </section>
     )
 }
-
-    
