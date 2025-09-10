@@ -1,5 +1,8 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Facebook, Instagram, Linkedin } from 'lucide-react';
+import Link from 'next/link';
 
 const teamMembers = [
   {
@@ -54,9 +57,16 @@ export default function Team() {
                   />
                 </div>
               </CardHeader>
-              <CardContent className="p-6 bg-foreground text-card-foreground">
-                <CardTitle className="text-xl font-headline text-background">{member.name}</CardTitle>
-                <CardDescription className="text-primary font-medium mt-1">{member.role}</CardDescription>
+              <CardContent className="p-6 bg-foreground text-card-foreground relative">
+                 <div className="absolute inset-0 flex flex-col justify-center items-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                    <CardTitle className="text-xl font-headline text-background">{member.name}</CardTitle>
+                    <CardDescription className="text-primary font-medium mt-1">{member.role}</CardDescription>
+                </div>
+                <div className="absolute inset-0 flex justify-center items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Link href="#" className="text-background/80 hover:text-primary transition-colors"><Instagram size={24} /></Link>
+                    <Link href="#" className="text-background/80 hover:text-primary transition-colors"><Facebook size={24} /></Link>
+                    <Link href="#" className="text-background/80 hover:text-primary transition-colors"><Linkedin size={24} /></Link>
+                </div>
               </CardContent>
             </Card>
           ))}
