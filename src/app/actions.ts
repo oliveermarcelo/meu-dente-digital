@@ -81,10 +81,14 @@ async function verifyRecaptcha(token: string) {
         const response = await fetch(verificationUrl, {
             method: 'POST',
         });
+        if (!response.ok) {
+          console.error("Recaptcha verification request failed:", response.status, response.statusText);
+          return false;
+        }
         const data = await response.json();
         return data.success;
     } catch (error) {
-        console.error("Recaptcha verification failed:", error);
+        console.error("Recaptcha verification failed with error:", error);
         return false;
     }
 }
