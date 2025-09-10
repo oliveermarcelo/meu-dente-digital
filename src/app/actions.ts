@@ -10,7 +10,7 @@ const consultationSchema = z.object({
 });
 
 type ConsultationState = {
-  data?: { advice: string; nextSteps: string; } | null;
+  data?: { advice: string; nextSteps:string; } | null;
   error?: string | null;
   errors?: { symptoms?: string[] } | null;
 };
@@ -116,9 +116,33 @@ export async function scheduleAppointment(prevState: AppointmentState, formData:
       message: 'Por favor, corrija os erros no formulário.',
     };
   }
+  
+  const webhookUrl = process.env.N8N_WHATSAPP_WEBHOOK_URL;
 
-  // Here you would integrate with n8n or another service
-  console.log('New Appointment:', validatedFields.data);
+  if (!webhookUrl) {
+    console.error('N8N_WHATSAPP_WEBHOOK_URL is not set.');
+    return { success: false, message: 'Erro de configuração do servidor. Por favor, contate o suporte.' };
+  }
 
-  return { success: true, message: 'Agendamento solicitado com sucesso! Entraremos em contato em breve.' };
+  try {
+    const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(validatedFields.data),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.text();
+        console.error('Failed to send data to n8n:', response.status, errorData);
+        return { success: false, message: 'Ocorreu um erro ao enviar seu agendamento. Tente novamente mais tarde.' };
+    }
+    
+    return { success: true, message: 'Agendamento solicitado com sucesso! Entraremos em contato em breve.' };
+
+  } catch(error) {
+    console.error('Error sending data to n8n:', error);
+    return { success: false, message: 'Não foi possível conectar ao serviço de agendamento. Verifique sua conexão.' };
+  }
 }
