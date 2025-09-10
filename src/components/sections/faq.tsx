@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import {
   Accordion,
@@ -39,11 +40,10 @@ export default function Faq() {
             <div className="mb-12 lg:mb-0">
                 <div className="relative w-full aspect-square max-w-md mx-auto">
                     <Image 
-                        src="https://picsum.photos/800/800"
-                        alt="Dentista sorrindo"
+                        src="/image-faq.jpg"
+                        alt="Mulher sorrindo para a câmera"
                         fill
                         className="object-cover rounded-xl"
-                        data-ai-hint="professional dentist"
                     />
                 </div>
             </div>
