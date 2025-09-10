@@ -65,6 +65,7 @@ export type AppointmentState = {
         date?: string[];
         time?: string[];
         treatment?: string[];
+        recaptchaToken?: string[];
     } | null;
 }
 
@@ -72,24 +73,27 @@ async function verifyRecaptcha(token: string) {
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
     if (!secretKey) {
         console.error("RECAPTCHA_SECRET_KEY is not set");
-        return false;
+        return { success: false, message: 'Erro de configuração do servidor.' };
     }
 
     const verificationUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`;
     
     try {
-        const response = await fetch(verificationUrl, {
-            method: 'POST',
-        });
+        const response = await fetch(verificationUrl, { method: 'POST' });
         if (!response.ok) {
           console.error("Recaptcha verification request failed:", response.status, response.statusText);
-          return false;
+          const errorText = await response.text();
+          console.error("Response Body:", errorText);
+          return { success: false, message: 'Falha ao verificar reCAPTCHA com o serviço do Google.' };
         }
         const data = await response.json();
-        return data.success;
+        if(!data.success) {
+            console.error("Recaptcha verification failed with error codes:", data['error-codes']);
+        }
+        return { success: data.success, message: data.success ? 'reCAPTCHA verificado.' : 'Verificação reCAPTCHA inválida.' };
     } catch (error) {
         console.error("Recaptcha verification failed with error:", error);
-        return false;
+        return { success: false, message: 'Erro ao conectar-se ao serviço reCAPTCHA.' };
     }
 }
 
@@ -105,9 +109,9 @@ export async function scheduleAppointment(formData: AppointmentData): Promise<Ap
     };
   }
   
-  const isRecaptchaValid = await verifyRecaptcha(validatedFields.data.recaptchaToken);
-    if (!isRecaptchaValid) {
-        return { success: false, message: 'Verificação reCAPTCHA inválida.' };
+  const recaptchaResult = await verifyRecaptcha(validatedFields.data.recaptchaToken);
+    if (!recaptchaResult.success) {
+        return { success: false, message: recaptchaResult.message };
     }
 
   const webhookUrl = process.env.N8N_WHATSAPP_WEBHOOK_URL;
@@ -140,3 +144,5 @@ export async function scheduleAppointment(formData: AppointmentData): Promise<Ap
     return { success: false, message: 'Não foi possível conectar ao serviço de agendamento. Verifique sua conexão.' };
   }
 }
+
+    
