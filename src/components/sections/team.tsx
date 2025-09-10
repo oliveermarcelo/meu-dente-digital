@@ -54,8 +54,8 @@ export default function Team() {
                   />
                 </div>
               </CardHeader>
-              <CardContent className="p-6">
-                <CardTitle className="text-xl font-headline">{member.name}</CardTitle>
+              <CardContent className="p-6 bg-foreground text-card-foreground">
+                <CardTitle className="text-xl font-headline text-background">{member.name}</CardTitle>
                 <CardDescription className="text-primary font-medium mt-1">{member.role}</CardDescription>
               </CardContent>
             </Card>
