@@ -30,9 +30,9 @@ const teamMembers = [
 
 export default function Team() {
   return (
-    <section id="equipe" className="py-20 lg:py-32 bg-background">
+    <section id="equipe" className="py-16 lg:py-24 bg-secondary">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
             Conheça nossa equipe de especialistas
           </h2>

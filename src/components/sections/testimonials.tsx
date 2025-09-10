@@ -39,7 +39,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="depoimentos" className="py-20 lg:py-32 bg-secondary relative overflow-hidden">
+    <section id="depoimentos" className="py-16 lg:py-24 bg-secondary relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-24">

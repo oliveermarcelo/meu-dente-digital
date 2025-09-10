@@ -36,16 +36,16 @@ export default function Faq() {
   const whatsappUrl = `https://api.whatsapp.com/send?phone=5575982441309&text=${encodeURIComponent("Olá! Vim pelo site e tenho uma dúvida.")}`;
 
   return (
-    <section className="py-20 lg:py-32 bg-background">
+    <section className="py-16 lg:py-24 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 lg:gap-16 items-center">
             <div className="mb-12 lg:mb-0 lg:order-last">
                 <div className="relative w-full aspect-square max-w-md mx-auto">
-                    <Image 
+                    <Image
                         src="/image-faq.jpg"
                         alt="Mulher sorrindo satisfeita com o atendimento da clínica"
                         fill
-                        className="object-cover rounded-xl shadow-xl"
+                        className="object-cover rounded-xl"
                     />
                 </div>
             </div>

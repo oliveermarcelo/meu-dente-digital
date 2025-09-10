@@ -55,10 +55,10 @@ export default function Services() {
   }
 
   return (
-    <section id="servicos" className="py-20 lg:py-24 bg-secondary relative overflow-hidden">
+    <section id="servicos" className="py-16 lg:py-24 bg-background relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
             Tratamentos odontológicos de excelência
           </h2>
