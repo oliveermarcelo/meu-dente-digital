@@ -93,25 +93,34 @@ export default function QuickAppointment() {
         }
     };
     
-    const handleRecaptchaAndSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleRecaptchaAndSubmit = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && formRef.current) {
-            const formData = new FormData(formRef.current);
-            window.grecaptcha.ready(() => {
-                window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
-                    formData.set('g-recaptcha-response', token);
-                    dispatch(formData);
-                });
-            });
-        } else {
-            console.error("reCAPTCHA not loaded, site key not configured, or form ref not available");
+        if (!window.grecaptcha || !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+            console.error("reCAPTCHA not loaded or site key not configured");
             toast({
                 variant: "destructive",
                 title: "Erro de Configuração",
                 description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
             });
+            return;
         }
-    };
+
+        window.grecaptcha.ready(() => {
+            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('phone', phone);
+                formData.append('city', selectedCity);
+                formData.append('unit', selectedUnit);
+                formData.append('date', date ? format(date, 'yyyy-MM-dd') : '');
+                formData.append('time', selectedTime);
+                formData.append('treatment', selectedTreatment);
+                formData.append('g-recaptcha-response', token);
+                
+                dispatch(formData);
+            });
+        });
+    }, [name, phone, selectedCity, selectedUnit, date, selectedTime, selectedTreatment, dispatch, toast]);
 
 
     useEffect(() => {
