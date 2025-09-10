@@ -13,7 +13,7 @@ const navLinks = [
   { href: '#servicos', label: 'Serviços' },
   { href: '#equipe', label: 'Equipe' },
   { href: '#depoimentos', label: 'Depoimentos' },
-  { href: '#agendar', label: 'Agendar' },
+  { href: '#agendamento-rapido', label: 'Agendar' },
 ];
 
 export default function Header() {
@@ -58,7 +58,7 @@ export default function Header() {
 
           <div className="flex items-center gap-4">
             <Button asChild className="hidden lg:flex">
-              <Link href="#agendar">Agendar Consulta</Link>
+              <Link href="#agendamento-rapido">Agendar Consulta</Link>
             </Button>
             <div className="lg:hidden">
               <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -95,7 +95,7 @@ export default function Header() {
                     </nav>
                     <div className="p-6 border-t border-t-border">
                       <Button asChild className="w-full" size="lg">
-                        <Link href="#agendar" onClick={() => setIsMenuOpen(false)}>Agendar Consulta</Link>
+                        <Link href="#agendamento-rapido" onClick={() => setIsMenuOpen(false)}>Agendar Consulta</Link>
                       </Button>
                     </div>
                   </div>

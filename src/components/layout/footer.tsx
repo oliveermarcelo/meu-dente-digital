@@ -20,7 +20,7 @@ export default function Footer() {
               <li><Link href="#inicio" className="text-muted-foreground hover:text-primary transition-colors">Início</Link></li>
               <li><Link href="#servicos" className="text-muted-foreground hover:text-primary transition-colors">Serviços</Link></li>
               <li><Link href="#equipe" className="text-muted-foreground hover:text-primary transition-colors">Equipe</Link></li>
-              <li><Link href="#agendar" className="text-muted-foreground hover:text-primary transition-colors">Agendar</Link></li>
+              <li><Link href="#agendamento-rapido" className="text-muted-foreground hover:text-primary transition-colors">Agendar</Link></li>
             </ul>
           </div>
           <div>
