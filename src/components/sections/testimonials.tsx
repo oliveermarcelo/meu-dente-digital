@@ -42,8 +42,8 @@ export default function Testimonials() {
     <section id="depoimentos" className="py-16 lg:py-24 bg-secondary relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="row-start-2 lg:row-start-auto">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="order-2 lg:order-1">
                  <div className="text-center lg:text-left mb-12">
                     <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
                         O que nossos pacientes dizem
@@ -84,7 +84,7 @@ export default function Testimonials() {
                 <CarouselNext className="hidden sm:flex -right-4" />
                 </Carousel>
             </div>
-            <div className="row-start-1 lg:row-start-auto flex justify-center">
+            <div className="order-1 lg:order-2 flex justify-center">
                <ImageComparison 
                     before="/image-01.jpg"
                     after="/image-02.jpg"
