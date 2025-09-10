@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Star } from "lucide-react";
+import { BackgroundPatternIcon } from "../icons/background-pattern-icon";
 
 const testimonials = [
   {
@@ -38,8 +39,9 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="depoimentos" className="py-20 lg:py-32 bg-secondary">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="depoimentos" className="py-20 lg:py-32 bg-secondary relative overflow-hidden">
+      <BackgroundPatternIcon className="absolute top-0 left-0 w-full h-full object-cover text-foreground/5 opacity-[0.03]" />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
             O que nossos pacientes dizem
