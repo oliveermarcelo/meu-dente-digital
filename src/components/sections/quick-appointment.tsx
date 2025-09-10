@@ -60,7 +60,6 @@ export default function QuickAppointment() {
     const [date, setDate] = useState<Date>();
     const [selectedTime, setSelectedTime] = useState<string>('');
     const [selectedTreatment, setSelectedTreatment] = useState<string>('');
-    const recaptchaTokenRef = useRef<HTMLInputElement>(null);
 
 
     const availableUnits = selectedCity ? unitsData[selectedCity] || [] : [];
@@ -96,17 +95,16 @@ export default function QuickAppointment() {
     
     const handleRecaptchaAndSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+        if (window.grecaptcha && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && formRef.current) {
+            const formData = new FormData(formRef.current);
             window.grecaptcha.ready(() => {
                 window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then((token: string) => {
-                    if (recaptchaTokenRef.current) {
-                        recaptchaTokenRef.current.value = token;
-                    }
-                    formRef.current?.requestSubmit();
+                    formData.set('g-recaptcha-response', token);
+                    dispatch(formData);
                 });
             });
         } else {
-            console.error("reCAPTCHA not loaded or site key not configured");
+            console.error("reCAPTCHA not loaded, site key not configured, or form ref not available");
             toast({
                 variant: "destructive",
                 title: "Erro de Configuração",
@@ -183,7 +181,6 @@ export default function QuickAppointment() {
                     
                      <form ref={formRef} action={dispatch} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
-                        <input type="hidden" name="g-recaptcha-response" ref={recaptchaTokenRef} />
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
@@ -327,3 +324,5 @@ export default function QuickAppointment() {
         </section>
     )
 }
+
+    
