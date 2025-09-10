@@ -7,7 +7,6 @@ import Link from "next/link";
 import { AlignHorizontalJustifyCenter, Smile, ShieldCheck, Scissors, HeartPulse, Gem } from 'lucide-react';
 import React from "react";
 import { ToothIcon } from "../icons/tooth-icon";
-import { BackgroundPatternIcon } from "../icons/background-pattern-icon";
 
 export const services = [
   {
@@ -50,7 +49,7 @@ export const services = [
 export default function Services() {
   return (
     <section id="servicos" className="py-20 lg:py-24 bg-secondary relative overflow-hidden">
-      <BackgroundPatternIcon className="absolute top-0 left-0 w-full h-full object-cover text-foreground/5 opacity-[0.03]" />
+      <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
