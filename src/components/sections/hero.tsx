@@ -43,7 +43,7 @@ export default function Hero() {
           <div className="hidden md:flex justify-center">
             <div className="relative w-full max-w-md aspect-square">
                 <Image 
-                    src="/aimagem-hero.png"
+                    src="/image-hero.png"
                     alt="Mulher sorrindo"
                     width={500}
                     height={500}
