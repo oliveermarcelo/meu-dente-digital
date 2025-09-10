@@ -167,15 +167,15 @@ export default function QuickAppointment() {
         <section id="agendamento-rapido" className="pb-16 md:pb-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-card text-card-foreground p-8 md:p-12 rounded-xl shadow-2xl border max-w-5xl mx-auto">
-                    <h3 className="text-2xl font-bold text-center mb-1 font-headline text-foreground">Agende sua avaliação</h3>
-                    <p className="text-muted-foreground text-center mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
+                    <h3 className="text-2xl font-bold mb-1 font-headline text-foreground">Agende sua avaliação</h3>
+                    <p className="text-muted-foreground mb-8">É rápido, fácil e o primeiro passo para um novo sorriso.</p>
                     
                      <form ref={formRef} action={formAction} className="space-y-6">
                         <input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
                         
                         {step === 1 && (
                             <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Seus Contatos</Label>
+                                <Label className="text-sm font-medium block">Seus Contatos</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                                   <div className="space-y-2">
                                       <Label htmlFor="quick-name" className="flex items-center gap-2 text-sm font-medium"><User size={16}/> Nome</Label>
@@ -196,7 +196,7 @@ export default function QuickAppointment() {
 
                         {step === 2 && (
                              <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Onde nos encontrar</Label>
+                                <Label className="text-sm font-medium block">Onde nos encontrar</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="quick-city" className="flex items-center gap-2 text-sm font-medium"><MapPin size={16}/> Cidade</Label>
@@ -240,7 +240,7 @@ export default function QuickAppointment() {
 
                         {step === 3 && (
                              <div className="space-y-4 animate-in fade-in">
-                                <Label className="text-sm font-medium text-center block">Detalhes do Agendamento</Label>
+                                <Label className="text-sm font-medium block">Detalhes do Agendamento</Label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                      <div className="space-y-2">
                                         <Label className="flex items-center gap-2 text-sm font-medium"><CalendarDays size={16}/> Data de Preferência</Label>
