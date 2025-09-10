@@ -1,6 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Hero() {
   return (
@@ -16,21 +17,35 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col justify-center items-center h-full">
-         <div className="max-w-2xl mx-auto">
-           <h1 className="text-4xl font-extrabold tracking-tight font-headline text-foreground sm:text-5xl md:text-6xl">
-            O sorriso que você sempre sonhou, <span className="text-primary">agora é realidade</span>.
-          </h1>
-          <p className="mt-6 text-lg text-foreground/90 max-w-lg mx-auto">
-            Combinamos tecnologia de ponta e cuidado humanizado para transformar seu sorriso e sua autoestima.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href="#agendamento-rapido">Agende sua Avaliação</Link>
-            </Button>
-            <Button size="lg" variant="secondary" asChild>
-              <Link href="#servicos">Nossos Serviços</Link>
-            </Button>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div className="text-center md:text-left">
+            <h1 className="text-4xl font-extrabold tracking-tight font-headline text-foreground sm:text-5xl md:text-6xl">
+              O sorriso que você sempre sonhou, <span className="text-primary">agora é realidade</span>.
+            </h1>
+            <p className="mt-6 text-lg text-foreground/90 max-w-lg mx-auto md:mx-0">
+              Combinamos tecnologia de ponta e cuidado humanizado para transformar seu sorriso e sua autoestima.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+              <Button size="lg" asChild>
+                <Link href="#agendamento-rapido">Agende sua Avaliação</Link>
+              </Button>
+              <Button size="lg" variant="secondary" asChild>
+                <Link href="#servicos">Nossos Serviços</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="hidden md:flex justify-center">
+            <div className="relative w-full max-w-md aspect-square">
+                <Image 
+                    src="https://picsum.photos/500/500"
+                    alt="Mulher sorrindo"
+                    width={500}
+                    height={500}
+                    data-ai-hint="woman smiling"
+                    className="rounded-xl shadow-2xl object-cover"
+                />
+            </div>
           </div>
         </div>
       </div>
