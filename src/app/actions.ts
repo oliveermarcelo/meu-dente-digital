@@ -1,3 +1,4 @@
+
 'use server';
 
 import { virtualDentalConsultation } from '@/ai/flows/virtual-dental-consultation';
@@ -41,14 +42,14 @@ export async function getVirtualConsultation(
 }
 
 const appointmentSchema = z.object({
-  name: z.string().min(2, 'Nome é obrigatório.'),
+  name: z.string().min(2, { message: 'Nome é obrigatório.'}),
   phone: z.string().regex(/^\(\d{2}\) \d{4,5}-\d{4}$/, 'Número de WhatsApp inválido.'),
-  city: z.string().min(1, 'Cidade é obrigatória.'),
-  unit: z.string().min(1, 'Unidade é obrigatória.'),
-  date: z.string().min(1, 'Data é obrigatória.'),
-  time: z.string().min(1, 'Horário é obrigatório.'),
-  treatment: z.string().min(1, 'Selecione um tratamento.'),
-  recaptchaToken: z.string().min(1, 'Verificação reCAPTCHA falhou.')
+  city: z.string().min(1, { message: 'Cidade é obrigatória.'}),
+  unit: z.string().min(1, { message: 'Unidade é obrigatória.'}),
+  date: z.string().min(1, { message: 'Data é obrigatória.'}).optional(),
+  time: z.string().min(1, { message: 'Horário é obrigatório.'}),
+  treatment: z.string().min(1, { message: 'Selecione um tratamento.'}),
+  recaptchaToken: z.string().min(1, { message: 'Verificação reCAPTCHA falhou.'})
 });
 
 export type AppointmentData = z.infer<typeof appointmentSchema>;

@@ -1,7 +1,7 @@
+
 'use client';
 
-import { useFormStatus } from 'react-dom';
-import { useEffect, useState, useCallback, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { scheduleAppointment, AppointmentState } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -27,18 +27,15 @@ declare global {
     }
 }
 
-function SubmitButton() {
-  const [isPending, startTransition] = useTransition();
-  const { pending } = useFormStatus();
-
+function SubmitButton({ disabled }: { disabled: boolean }) {
   return (
     <Button 
         type="submit" 
-        disabled={pending} 
+        disabled={disabled} 
         size="lg"
         className="w-full md:w-auto"
     >
-      {pending && <Loader className="mr-2 h-4 w-4 animate-spin" />}
+      {disabled && <Loader className="mr-2 h-4 w-4 animate-spin" />}
       Agendar Agora
     </Button>
   );
@@ -48,7 +45,8 @@ function SubmitButton() {
 export default function QuickAppointment() {
     const { toast } = useToast();
     const [step, setStep] = useState(1);
-    const [state, setState] = useState<AppointmentState>({ success: false });
+    const [isPending, startTransition] = useTransition();
+    const [state, setState] = useState<AppointmentState>({ success: false, errors: null, message: null });
 
     // Form fields state
     const [name, setName] = useState('');
@@ -93,55 +91,56 @@ export default function QuickAppointment() {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        startTransition(() => {
+            if (!window.grecaptcha || !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+                console.error("reCAPTCHA not loaded or site key not configured");
+                toast({
+                    variant: "destructive",
+                    title: "Erro de Configuração",
+                    description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
+                });
+                return;
+            }
 
-        if (!window.grecaptcha || !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
-            console.error("reCAPTCHA not loaded or site key not configured");
-            toast({
-                variant: "destructive",
-                title: "Erro de Configuração",
-                description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
+            window.grecaptcha.ready(() => {
+                window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then(async (token: string) => {
+                    const formData = {
+                        name,
+                        phone,
+                        city: selectedCity,
+                        unit: selectedUnit,
+                        date: date ? format(date, 'yyyy-MM-dd') : undefined,
+                        time: selectedTime,
+                        treatment: selectedTreatment,
+                        recaptchaToken: token
+                    };
+
+                    const result = await scheduleAppointment(formData);
+                    setState(result);
+
+                    if (result.success) {
+                        toast({
+                            title: "Sucesso!",
+                            description: result.message,
+                        });
+                        setName('');
+                        setPhone('');
+                        setDate(undefined);
+                        setSelectedCity('');
+                        setSelectedUnit('');
+                        setSelectedTime('');
+                        setSelectedTreatment('');
+                        setStep(1);
+                    } else {
+                        toast({
+                            variant: "destructive",
+                            title: "Erro no Agendamento",
+                            description: result.message || "Por favor, corrija os erros e tente novamente.",
+                        });
+                    }
+                });
             });
-            return;
-        }
-
-        window.grecaptcha.ready(() => {
-            window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then(async (token: string) => {
-                const formData = {
-                    name,
-                    phone,
-                    city: selectedCity,
-                    unit: selectedUnit,
-                    date: date ? format(date, 'yyyy-MM-dd') : '',
-                    time: selectedTime,
-                    treatment: selectedTreatment,
-                    recaptchaToken: token
-                };
-
-                const result = await scheduleAppointment(formData);
-                setState(result);
-
-                if (result.success) {
-                    toast({
-                        title: "Sucesso!",
-                        description: result.message,
-                    });
-                    setName('');
-                    setPhone('');
-                    setDate(undefined);
-                    setSelectedCity('');
-                    setSelectedUnit('');
-                    setSelectedTime('');
-                    setSelectedTreatment('');
-                    setStep(1);
-                } else {
-                    toast({
-                        variant: "destructive",
-                        title: "Erro no Agendamento",
-                        description: result.message || "Por favor, corrija os erros e tente novamente.",
-                    });
-                }
-            });
-        });
+        })
     };
     
     const handleCityChange = (city: string) => {
@@ -328,7 +327,7 @@ export default function QuickAppointment() {
                                      <Button type="button" variant="outline" onClick={prevStep}>
                                             Voltar
                                      </Button>
-                                     <SubmitButton />
+                                     <SubmitButton disabled={isPending} />
                                  </div>
                             </div>
                         )}
