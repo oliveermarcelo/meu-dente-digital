@@ -5,7 +5,7 @@ const teamMembers = [
   {
     name: "Dr. Ana Silva",
     role: "Ortodontista",
-    image: "https://picsum.photos/400/400",
+    image: "/dra-ana.jpg",
     hint: "professional woman"
   },
   {
