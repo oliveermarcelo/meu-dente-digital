@@ -41,9 +41,9 @@ export default function Faq() {
                 <div className="relative w-full aspect-square max-w-md mx-auto">
                     <Image 
                         src="/image-faq.jpg"
-                        alt="Mulher sorrindo para a câmera"
+                        alt="Dentista ajustando a luz para um paciente"
                         fill
-                        className="object-cover rounded-xl"
+                        className="object-cover rounded-xl shadow-xl"
                     />
                 </div>
             </div>
