@@ -42,8 +42,8 @@ export default function Testimonials() {
     <section id="depoimentos" className="py-16 lg:py-24 bg-secondary relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-24">
-            <div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="row-start-2 lg:row-start-auto">
                  <div className="text-center lg:text-left mb-12">
                     <h2 className="text-3xl font-extrabold tracking-tight font-headline text-foreground sm:text-4xl">
                         O que nossos pacientes dizem
@@ -61,7 +61,7 @@ export default function Testimonials() {
                 >
                 <CarouselContent className="-ml-4">
                     {testimonials.map((testimonial, index) => (
-                    <CarouselItem key={index} className="pl-4 md:basis-1/2">
+                    <CarouselItem key={index} className="pl-4 basis-full sm:basis-1/2">
                         <div className="p-1 h-full">
                         <Card className="h-full flex flex-col shadow-lg">
                             <CardContent className="p-8 flex flex-col flex-grow items-center text-center">
@@ -84,7 +84,7 @@ export default function Testimonials() {
                 <CarouselNext className="hidden sm:flex -right-4" />
                 </Carousel>
             </div>
-            <div className="row-start-1 lg:row-start-auto">
+            <div className="row-start-1 lg:row-start-auto flex justify-center">
                <ImageComparison 
                     before="/image-01.jpg"
                     after="/image-02.jpg"
