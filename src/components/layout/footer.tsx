@@ -26,9 +26,9 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-foreground mb-4">Contato</h3>
             <ul className="space-y-2 text-muted-foreground">
-              <li className="text-sm">Rua Fictícia, 123, Cidade, Estado</li>
-              <li className="text-sm">(11) 99999-8888</li>
-              <li className="text-sm">contato@meudente.com</li>
+              <li className="text-sm">Matriz: Av. Getúlio Vargas, 600 – Centro, Feira de Santana – BA</li>
+              <li className="text-sm">WhatsApp: (75) 98244-1309</li>
+              <li className="text-sm">Telefone: 0800 000 3039</li>
             </ul>
           </div>
           <div>
