@@ -47,6 +47,13 @@ export const services = [
 ];
 
 export default function Services() {
+  const phoneNumber = "5575982441309";
+  
+  const generateWhatsAppLink = (serviceTitle: string) => {
+    const message = encodeURIComponent(`Olá, gostaria de saber mais sobre o procedimento de ${serviceTitle}...`);
+    return `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${message}`;
+  }
+
   return (
     <section id="servicos" className="py-20 lg:py-24 bg-secondary relative overflow-hidden">
       <div className="bg-pattern-overlay"></div>
@@ -76,7 +83,7 @@ export default function Services() {
                     <h3 className="text-xl font-bold font-headline text-foreground mb-3">{service.title}</h3>
                     <p className="text-muted-foreground text-sm flex-grow mb-6">{service.description}</p>
                     <Button variant="link" asChild className="p-0 h-auto text-primary font-semibold">
-                       <Link href="#agendamento-rapido">
+                       <Link href={generateWhatsAppLink(service.title)} target="_blank">
                             Saiba Mais
                        </Link>
                     </Button>
