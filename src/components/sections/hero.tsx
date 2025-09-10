@@ -7,14 +7,19 @@ export default function Hero() {
   return (
     <section id="inicio" className="relative min-h-screen flex items-center justify-center">
       {/* Background Image Div */}
-      <div
-        className="absolute inset-0 bg-cover bg-top"
-        style={{ backgroundImage: "url('/hero-background.jpg')" }}
-        data-ai-hint="clinic interior"
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+      <div className="absolute inset-0 z-0">
+          <Image
+              src="/hero-background.jpg"
+              alt="Fundo da clínica"
+              fill
+              className="object-cover"
+              quality={80}
+              priority
+          />
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>
+
 
       {/* Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
