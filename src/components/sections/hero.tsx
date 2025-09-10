@@ -41,13 +41,13 @@ export default function Hero() {
             </div>
           </div>
           <div className="hidden md:flex justify-center">
-            <div className="relative w-full max-w-md aspect-square">
+            <div className="relative w-full max-w-lg aspect-square">
                 <Image 
                     src="/image-hero.png"
                     alt="Mulher sorrindo"
                     width={500}
                     height={500}
-                    className="rounded-xl shadow-2xl object-cover"
+                    className="rounded-xl object-cover"
                 />
             </div>
           </div>
