@@ -73,21 +73,22 @@ export default function QuickAppointment() {
             setPhone(formattedValue);
         }
     };
+    
+    const handleSubmit = async () => {
+        const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+        if (!window.grecaptcha || !siteKey) {
+            console.error("reCAPTCHA não carregado ou chave do site não configurada");
+            toast({
+                variant: "destructive",
+                title: "Erro de Configuração",
+                description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
+            });
+            return;
+        }
 
-    const handleSubmit = () => {
-       startTransition(() => {
-            if (!window.grecaptcha || !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
-                console.error("reCAPTCHA not loaded or site key not configured");
-                toast({
-                    variant: "destructive",
-                    title: "Erro de Configuração",
-                    description: "O reCAPTCHA não pôde ser carregado. Tente novamente mais tarde.",
-                });
-                return;
-            }
-
+        startTransition(() => {
             window.grecaptcha.ready(() => {
-                window.grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY, { action: 'submit' }).then(async (token: string) => {
+                window.grecaptcha.execute(siteKey, { action: 'submit' }).then(async (token: string) => {
                     
                     const formData: AppointmentData = {
                         name,
@@ -97,7 +98,7 @@ export default function QuickAppointment() {
                         date: date ? format(date, 'yyyy-MM-dd') : undefined,
                         time: selectedTime,
                         treatment: selectedTreatment,
-                        recaptchaToken: token
+                        recaptchaToken: token,
                     };
 
                     const result = await scheduleAppointment(formData);
@@ -123,9 +124,16 @@ export default function QuickAppointment() {
                             description: result.message || "Por favor, corrija os erros e tente novamente.",
                         });
                     }
+                }).catch((error: any) => {
+                    console.error("Erro ao executar o reCAPTCHA:", error);
+                     toast({
+                        variant: "destructive",
+                        title: "Erro de Verificação",
+                        description: "Não foi possível verificar o reCAPTCHA. Verifique sua conexão e tente novamente.",
+                    });
                 });
             });
-        })
+        });
     };
     
     const handleCityChange = (city: string) => {
@@ -261,7 +269,7 @@ export default function QuickAppointment() {
                                                 )}
                                                 >
                                                 <CalendarIcon className="mr-2 h-4 w-4" />
-                                                {date ? format(date, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
+                                                {date ? format(date, "PPP", { locale: ptBR }) : <span>Escolha uma data (opcional)</span>}
                                                 </Button>
                                             </PopoverTrigger>
                                             <PopoverContent className="w-auto p-0">
